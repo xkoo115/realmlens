@@ -3,32 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1016">
+  <meta name="theme-color" content="#f0f3f7">
   <title>RealmLens — Demo</title>
   <link rel="icon" href="../favicon.png">
   <style>
-    @font-face{font-family:Inter;src:url(../inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
-    :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0a1016;color:#eaf4f4}
-    body{width:min(1000px,calc(100% - 36px));margin:36px auto 54px}
-    h1{margin:16px 0 8px;font-size:clamp(28px,6vw,50px);letter-spacing:-.06em;line-height:1.08}
-    p{margin:0 0 18px;line-height:1.5;color:#adbec8}
-    a{color:#91edd4;text-underline-offset:3px}
-    video{display:block;width:100%;aspect-ratio:16/9;border:1px solid #334a56;border-radius:12px;background:#0d1821}
+    @font-face{font-family:Instrument Sans;src:url(../instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+    @font-face{font-family:Archivo Narrow;src:url(../archivo-narrow.woff2) format("woff2");font-weight:500 700;font-display:swap}
+    :root{color-scheme:light;font-family:"Instrument Sans",system-ui,sans-serif;background:#f0f3f7;color:#172238}
+    body{width:min(1100px,calc(100% - 36px));margin:30px auto 54px}
+    h1{margin:13px 0 6px;font:700 clamp(32px,6vw,56px)/1.03 "Archivo Narrow",system-ui,sans-serif;letter-spacing:-.03em}
+    p{margin:0 0 15px;line-height:1.5;color:#52617a}
+    a{color:#2349ba;text-underline-offset:3px}
+    video{display:block;width:100%;aspect-ratio:16/9;border:1px solid #adbcd3;border-radius:7px;background:#182744}
     footer{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:.9rem}
-    :focus-visible{outline:2px solid #91edd4;outline-offset:3px}
+    :focus-visible{outline:2px solid #275cf3;outline-offset:3px}
   </style>
 </head>
 <body>
   <main>
     <a href="../">← RealmLens lab</a>
     <h1>RealmLens demo</h1>
-    <p>See the wallet-free sandbox, persistent Gno state, and the native page on Onyx.</p>
-    <video controls playsinline preload="metadata" poster="../prism.jpg">
+    <p>Explore linked blocks, run a sandbox call, and verify a real Onyx transaction. English captions are built into the video.</p>
+    <video controls playsinline preload="metadata" poster="https://xkoo115.github.io/realmlens/demo/realmlens-demo.jpg">
       <source src="https://xkoo115.github.io/realmlens/demo/realmlens-demo.mp4" type="video/mp4">
-      <track src="https://xkoo115.github.io/realmlens/demo/realmlens-en.vtt" kind="captions" srclang="en" label="English">
     </video>
     <footer>
       <a href="https://xkoo115.github.io/realmlens/demo/realmlens-demo.mp4">Open MP4</a>
+      <a href="https://xkoo115.github.io/realmlens/demo/realmlens-en.vtt" download>English captions (VTT)</a>
       <a href="https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens">View native Onyx realm ↗</a>
       <a href="https://github.com/xkoo115/realmlens">Public source ↗</a>
     </footer>

@@ -1,37 +1,156 @@
 {
-  "nav": { "lab": "The lab", "guide": "How it works", "source": "Source", "language": "Language", "skip": "Skip to the lab" },
-  "hero": { "eyebrow": "INTERACTIVE ONYX TESTNET LAB", "line1": "See state", "line2": "take shape.", "description": "Follow a Gno transaction from wallet signature to persistent state and a page rendered by the chain.", "try": "Launch the lab", "native": "Open on Onyx" },
-  "concepts": {
-    "platform": "PLATFORM", "platformValue": "Gno.land", "platformDescription": "Onyx testnet",
-    "language": "LANGUAGE", "languageValue": "Gno", "languageDescription": "Go-style contracts",
-    "token": "TEST TOKEN", "tokenValue": "GNOT", "tokenDescription": "Free faucet tokens"
+  "nav": {
+    "blocks": "Blocks",
+    "lab": "Transaction lab",
+    "demo": "Watch demo",
+    "source": "Source code",
+    "language": "Language",
+    "skip": "Skip to the transaction lab"
   },
-  "lab": { "title": "Transaction lab", "intro": "Write a note or upvote one, then follow the state change.", "mode": "Execution mode", "sandbox": "Sandbox", "live": "Live", "connect": "Connect Adena", "connecting": "Connecting…", "switchNetwork": "Switch to {chain}", "faucet": "Get test tokens", "install": "Install Adena" },
+  "hero": {
+    "title": "What does a Gno call change?",
+    "description": "Follow a note or an upvote from the transaction that carries it to the realm state and page it updates.",
+    "try": "Try a call",
+    "native": "Open on Onyx"
+  },
+  "blocks": {
+    "title": "Linked blocks",
+    "earlier": "Earlier blocks",
+    "latest": "Latest",
+    "demo": "Demo block",
+    "transactions": "Transactions",
+    "time": "Block time",
+    "hash": "Block hash",
+    "parent": "Parent hash",
+    "inspect": "Read realm state",
+    "loading": "Reading the chain…",
+    "unavailable": "Block headers are temporarily unavailable.",
+    "hint": "Select a block to see how its parent hash links it to the previous one.",
+    "sampleHint": "Recorded on a local Gno node. The parent hash shows how each block is linked."
+  },
+  "lab": {
+    "title": "Transaction lab",
+    "intro": "Run a call and see which values change.",
+    "mode": "Execution mode",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "connect": "Connect Adena",
+    "connecting": "Connecting…",
+    "switchNetwork": "Switch to {chain}",
+    "faucet": "Get test tokens",
+    "install": "Install Adena"
+  },
   "actions": {
-    "title": "Action panel", "record": "Write a note", "vote": "Upvote", "category": "Category", "message": "Message", "example": "Use example", "placeholder": "What did you discover about on-chain state?",
+    "title": "Make a call",
+    "record": "Write a note",
+    "vote": "Upvote",
+    "category": "Category",
+    "message": "Message",
+    "example": "Use example",
+    "placeholder": "What did the transaction change?",
     "demoNote": "Render reads the same globals that the transaction updates.",
-    "entry": "Entry to upvote", "emptyEntries": "Write a note first to have an entry to upvote.",
-    "run": "Run simulation", "send": "Request signature", "processing": "Transaction in progress", "reset": "Reset sandbox", "retry": "Check submitted transaction",
-    "sandboxHint": "Sandbox changes stay in this session.", "liveHint": "Live actions are public and spend Onyx test gas."
+    "entry": "Entry to upvote",
+    "emptyEntries": "Write a note first to have an entry to upvote.",
+    "run": "Run simulation",
+    "send": "Request signature",
+    "processing": "Transaction in progress",
+    "reset": "Reset sandbox",
+    "retry": "Check submitted transaction",
+    "sandboxHint": "Sandbox changes stay in this tab.",
+    "liveHint": "Live actions are public and use Onyx test tokens for fees."
   },
-  "tags": { "general": "General", "gno": "Gno", "state": "State", "render": "Rendering" },
-  "pipeline": { "title": "Execution pipeline", "intro": "Select a stage to see the code and what it does.", "ready": "Ready to run", "running": "In progress", "done": "4 / 4 complete", "stopped": "Stopped", "payload": "MsgCall payload", "walletPreview": "Adena requests your signature for this exact call.", "sandboxPreview": "The sandbox builds the same payload format locally.", "liveRead": "A confirmed transaction's event ties the hash to the exact entry." },
+  "tags": {
+    "general": "General",
+    "gno": "Gno",
+    "state": "State",
+    "render": "Rendering"
+  },
+  "pipeline": {
+    "title": "From call to page",
+    "replay": "Replay the steps",
+    "source": "Show source",
+    "running": "In progress",
+    "stopped": "Stopped",
+    "done": "All four steps complete",
+    "ready": "Select any step to see what it does."
+  },
   "stages": {
-    "sign": { "label": "Sign", "description": "Build the call", "note": "The call names the realm, the crossing function and its arguments. Adena adds the signature in Live mode." },
-    "execute": { "label": "Execute", "description": "GnoVM runs the call", "note": "The VM enters the function, validates the arguments and reads the caller and block context." },
-    "persist": { "label": "Persist", "description": "Save realm globals", "note": "A successful call commits the modified package globals. The JSON snapshot reads those variables directly." },
-    "render": { "label": "Render", "description": "Read native Markdown", "note": "Render() reads the committed globals and returns Markdown. Gnoweb can serve it directly from the realm." }
+    "sign": {
+      "label": "Sign",
+      "description": "Build the call",
+      "note": "The call identifies a realm, a function and its arguments. In Live mode, Adena signs that call."
+    },
+    "execute": {
+      "label": "Execute",
+      "description": "Run the function",
+      "note": "GnoVM checks the inputs and runs the function using the caller and block context."
+    },
+    "persist": {
+      "label": "Persist",
+      "description": "Save global state",
+      "note": "After a successful call, the new package variables become persistent chain state."
+    },
+    "render": {
+      "label": "Render",
+      "description": "Read the new state",
+      "note": "Render() reads the saved variables and returns Markdown that gnoweb can serve directly."
+    }
   },
-  "state": { "title": "State inspector", "changes": "Changes", "json": "JSON", "calls": "Total calls", "votes": "Total votes", "entries": "Entries", "variable": "Variable", "before": "Before", "after": "After", "empty": "Run an action to see which variables change.", "fetching": "Waiting for a chain snapshot…", "added": "Added", "removed": "Removed", "showing": "Observed at block {height}", "runFailed": "This run has no new snapshot." },
-  "render": { "title": "Render preview", "native": "Native realm", "rendered": "Page", "markdown": "Markdown", "before": "Before", "after": "After", "waiting": "Waiting for Render()…" },
+  "state": {
+    "title": "State changes",
+    "changes": "Compare",
+    "calls": "Total calls",
+    "votes": "Total votes",
+    "entries": "Recent notes",
+    "before": "Before",
+    "after": "After",
+    "added": "Added",
+    "removed": "Removed",
+    "variables": "Changed variables",
+    "empty": "Run a call to compare the two snapshots.",
+    "runFailed": "This run produced no new snapshot.",
+    "fetching": "Waiting for a chain snapshot…"
+  },
+  "render": {
+    "title": "Realm notebook",
+    "native": "Open native page",
+    "notes": "Notes",
+    "more": "Show all notes",
+    "fewer": "Show fewer notes",
+    "waiting": "Waiting for Render()…"
+  },
   "status": {
-    "network": "Onyx testnet", "local": "Local node", "syncing": "Syncing chain", "connected": "Live data", "stale": "Last synced data", "offline": "Chain unavailable",
-    "chain": "Chain snapshot", "sample": "Sample data", "simulation": "Sandbox output", "height": "Block {height}",
-    "confirmed": "Confirmed at block {height} · entry #{entry}", "simulated": "Simulation complete", "receipt": "Transaction hash", "refresh": "Refresh live snapshot"
+    "network": "Onyx testnet",
+    "local": "Local node",
+    "syncing": "Syncing chain",
+    "connected": "Live chain data",
+    "stale": "Last synced data",
+    "offline": "Chain unavailable",
+    "chain": "Chain snapshot",
+    "sample": "Sample data",
+    "simulation": "Sandbox state",
+    "height": "Block {height}",
+    "confirmed": "Entry #{entry} confirmed at block {height}",
+    "simulated": "Simulation complete",
+    "receipt": "Transaction hash",
+    "refresh": "Refresh live snapshot"
   },
   "errors": {
-    "emptyMessage": "Enter a message first.", "entryMissing": "This entry is no longer available. Choose a current entry.", "walletMissing": "Install the Adena extension to sign a Live transaction.", "walletConnection": "Unlock Adena and approve the connection request.", "wrongNetwork": "Select {chain} in Adena and reconnect.", "walletChanged": "The active address changed. Reconnect Adena before sending.", "walletRejected": "The wallet request was declined.", "transactionFailed": "The transaction could not be confirmed as a successful RealmLens call. Check Adena history before retrying.", "missingHash": "Adena returned no transaction hash. Check its history before sending again.", "confirmationPending": "The hash was submitted. Check for confirmation without sending again.", "stateUnavailable": "The chain snapshot is unavailable. Try refreshing, or continue in Sandbox."
+    "emptyMessage": "Enter a message first.",
+    "entryMissing": "This entry is no longer available. Choose a current entry.",
+    "walletMissing": "Install the Adena extension to sign a Live transaction.",
+    "walletConnection": "Unlock Adena and approve the connection request.",
+    "wrongNetwork": "Select {chain} in Adena and reconnect.",
+    "walletChanged": "The active address changed. Reconnect Adena before sending.",
+    "walletRejected": "The wallet request was declined.",
+    "transactionFailed": "The transaction could not be confirmed as a successful RealmLens call. Check Adena history before retrying.",
+    "missingHash": "Adena returned no transaction hash. Check its history before sending again.",
+    "confirmationPending": "The transaction was sent. You can check its confirmation without sending it again.",
+    "stateUnavailable": "The chain snapshot is unavailable. Refresh or continue in Sandbox."
   },
-  "guide": { "title": "One realm, two ways to read it", "description": "The visualizer queries the globals as JSON and displays the Markdown returned by the realm. The native page serves that same Markdown straight from Onyx.", "image": "Illustration of signing, execution, persistence and rendering", "docs": "Read the project docs", "native": "Visit the native realm" },
-  "footer": { "text": "An independent Gno.land testnet project.", "source": "View source" }
+  "samples": {
+    "gno": "A signed Gno call names a realm and a function.",
+    "state": "Package-level variables persist when a transaction commits.",
+    "render": "Render reads those variables and returns Markdown."
+  }
 }

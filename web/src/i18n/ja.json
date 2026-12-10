@@ -1,37 +1,156 @@
 {
-  "nav": { "lab": "ラボ", "guide": "仕組み", "source": "ソース", "language": "言語", "skip": "ラボへ移動" },
-  "hero": { "eyebrow": "ONYX テストネットの体験ラボ", "line1": "チェーンの状態が", "line2": "形になる瞬間。", "description": "Gno のトランザクションを、ウォレットの署名から状態の永続化、チェーンによるページ生成まで追跡できます。", "try": "ラボを始める", "native": "Onyx で開く" },
-  "concepts": {
-    "platform": "プラットフォーム", "platformValue": "Gno.land", "platformDescription": "Onyx テストネット",
-    "language": "言語", "languageValue": "Gno", "languageDescription": "Go に似たコントラクト言語",
-    "token": "テストトークン", "tokenValue": "GNOT", "tokenDescription": "フォーセットで無料取得"
+  "nav": {
+    "blocks": "ブロック",
+    "lab": "取引ラボ",
+    "demo": "デモ動画",
+    "source": "ソースコード",
+    "language": "言語",
+    "skip": "取引ラボに移動"
   },
-  "lab": { "title": "トランザクションラボ", "intro": "メモを投稿するか、投票して状態の変化を追ってみましょう。", "mode": "実行モード", "sandbox": "サンドボックス", "live": "ライブ", "connect": "Adena を接続", "connecting": "接続中…", "switchNetwork": "{chain} に切り替え", "faucet": "テストトークンを取得", "install": "Adena をインストール" },
+  "hero": {
+    "title": "Gno を呼び出すと何が変わる？",
+    "description": "メモの投稿や投票がトランザクションになり、Realm の状態とページを書き換えるまでを追跡できます。",
+    "try": "呼び出しを試す",
+    "native": "Onyx で開く"
+  },
+  "blocks": {
+    "title": "つながるブロック",
+    "earlier": "過去のブロック",
+    "latest": "最新",
+    "demo": "デモのブロック",
+    "transactions": "トランザクション数",
+    "time": "ブロック時刻",
+    "hash": "ブロックハッシュ",
+    "parent": "親ブロックのハッシュ",
+    "inspect": "Realm の状態を読む",
+    "loading": "チェーンを読み込み中…",
+    "unavailable": "ブロックヘッダーを取得できません。",
+    "hint": "ブロックを選ぶと、親のハッシュがひとつ前のブロックを指すことがわかります。",
+    "sampleHint": "ローカル Gno ノードで記録したブロックです。親ハッシュを見れば前のブロックとのつながりがわかります。"
+  },
+  "lab": {
+    "title": "取引ラボ",
+    "intro": "呼び出しを試し、変わった値を確認します。",
+    "mode": "実行モード",
+    "sandbox": "サンドボックス",
+    "live": "ライブ",
+    "connect": "Adena を接続",
+    "connecting": "接続中…",
+    "switchNetwork": "{chain} に切り替え",
+    "faucet": "テストトークンを取得",
+    "install": "Adena をインストール"
+  },
   "actions": {
-    "title": "操作パネル", "record": "メモを投稿", "vote": "投票", "category": "カテゴリー", "message": "メッセージ", "example": "例を入力", "placeholder": "オンチェーン状態について何を発見しましたか？",
-    "demoNote": "Render はトランザクションが更新したグローバル変数を読み取ります。",
-    "entry": "投票するメモ", "emptyEntries": "投票する前にメモを投稿してください。",
-    "run": "シミュレーションを実行", "send": "署名をリクエスト", "processing": "トランザクション処理中", "reset": "サンドボックスをリセット", "retry": "送信済みの取引を確認",
-    "sandboxHint": "変更はこのサンドボックスのセッション内に保存されます。", "liveHint": "ライブ操作は公開され、Onyx テストネットのガス代がかかります。"
+    "title": "呼び出し",
+    "record": "メモを投稿",
+    "vote": "投票",
+    "category": "カテゴリー",
+    "message": "メッセージ",
+    "example": "例を入力",
+    "placeholder": "この取引で何が変わりましたか？",
+    "demoNote": "Render はトランザクションが更新した変数を読み取ります。",
+    "entry": "投票するメモ",
+    "emptyEntries": "投票する前にメモを投稿してください。",
+    "run": "シミュレーションを実行",
+    "send": "署名をリクエスト",
+    "processing": "トランザクション処理中",
+    "reset": "サンドボックスをリセット",
+    "retry": "送信済みの取引を確認",
+    "sandboxHint": "変更はこのタブに保持されます。",
+    "liveHint": "ライブの取引は公開され、Onyx のテストトークンで手数料を支払います。"
   },
-  "tags": { "general": "一般", "gno": "Gno", "state": "状態", "render": "レンダリング" },
-  "pipeline": { "title": "実行パイプライン", "intro": "ステップを選ぶと、該当するコードと説明が表示されます。", "ready": "実行待ち", "running": "実行中", "done": "4 / 4 完了", "stopped": "停止", "payload": "MsgCall の内容", "walletPreview": "Adena はこの呼び出し内容に対する署名を要求します。", "sandboxPreview": "サンドボックスは同じ形式の呼び出しをローカルで組み立てます。", "liveRead": "確定した取引のイベントは、取引ハッシュを対象のメモに紐付けます。" },
+  "tags": {
+    "general": "一般",
+    "gno": "Gno",
+    "state": "状態",
+    "render": "描画"
+  },
+  "pipeline": {
+    "title": "呼び出しからページまで",
+    "replay": "ステップを再生",
+    "source": "ソースを表示",
+    "running": "実行中",
+    "stopped": "停止",
+    "done": "4 ステップが完了",
+    "ready": "ステップを選ぶと、何をするか確認できます。"
+  },
   "stages": {
-    "sign": { "label": "署名", "description": "呼び出しを構築", "note": "呼び出しは Realm と境界を越える関数、その引数を指定します。ライブモードでは Adena が署名します。" },
-    "execute": { "label": "実行", "description": "GnoVM が処理", "note": "VM は関数を実行し、引数を検証し、呼び出し元とブロックの情報を読み取ります。" },
-    "persist": { "label": "永続化", "description": "グローバル変数を保存", "note": "呼び出しが成功すると、更新されたパッケージのグローバル変数が保存されます。JSON はそれらを直接読み取ります。" },
-    "render": { "label": "描画", "description": "Markdown を取得", "note": "Render() は保存されたグローバル変数から Markdown を返します。Gnoweb は Realm から直接ページを配信できます。" }
+    "sign": {
+      "label": "署名",
+      "description": "呼び出しを構築",
+      "note": "Realm、関数、引数を指定します。ライブモードでは Adena が署名します。"
+    },
+    "execute": {
+      "label": "実行",
+      "description": "関数を処理",
+      "note": "GnoVM が入力を検証し、呼び出し元とブロックの情報を使って関数を実行します。"
+    },
+    "persist": {
+      "label": "永続化",
+      "description": "グローバル状態を保存",
+      "note": "呼び出しが成功すると、パッケージ変数の新しい値がチェーンに保存されます。"
+    },
+    "render": {
+      "label": "描画",
+      "description": "新しい状態を読む",
+      "note": "Render() が保存済みの変数を読み、Markdown を返します。Gnoweb はそれを直接配信できます。"
+    }
   },
-  "state": { "title": "状態インスペクター", "changes": "変更", "json": "JSON", "calls": "呼び出し数", "votes": "投票数", "entries": "メモ", "variable": "変数", "before": "変更前", "after": "変更後", "empty": "操作を実行すると、値が変わった変数を確認できます。", "fetching": "チェーンの状態を取得中…", "added": "追加", "removed": "削除", "showing": "ブロック {height} の状態", "runFailed": "この実行で新しい状態を取得できませんでした。" },
-  "render": { "title": "描画プレビュー", "native": "ネイティブ Realm", "rendered": "ページ", "markdown": "Markdown", "before": "変更前", "after": "変更後", "waiting": "Render() の取得待ち…" },
+  "state": {
+    "title": "状態の変化",
+    "changes": "比較",
+    "calls": "呼び出し数",
+    "votes": "投票数",
+    "entries": "最近のメモ",
+    "before": "変更前",
+    "after": "変更後",
+    "added": "追加",
+    "removed": "削除",
+    "variables": "変わった変数",
+    "empty": "呼び出しを実行し、前後のスナップショットを比べます。",
+    "runFailed": "この実行では新しい状態を取得できませんでした。",
+    "fetching": "チェーンの状態を取得中…"
+  },
+  "render": {
+    "title": "Realm ノート",
+    "native": "ネイティブページを開く",
+    "notes": "メモ",
+    "more": "すべてのメモを表示",
+    "fewer": "一部のメモを非表示",
+    "waiting": "Render() の取得待ち…"
+  },
   "status": {
-    "network": "Onyx テストネット", "local": "ローカルノード", "syncing": "チェーンと同期中", "connected": "ライブデータ", "stale": "前回の同期データ", "offline": "チェーンに接続できません",
-    "chain": "チェーンの状態", "sample": "サンプルデータ", "simulation": "サンドボックスの結果", "height": "ブロック {height}",
-    "confirmed": "ブロック {height} で確定 · メモ #{entry}", "simulated": "シミュレーション完了", "receipt": "取引ハッシュ", "refresh": "チェーンの状態を更新"
+    "network": "Onyx テストネット",
+    "local": "ローカルノード",
+    "syncing": "チェーンと同期中",
+    "connected": "チェーンのライブデータ",
+    "stale": "前回の同期データ",
+    "offline": "チェーンに接続できません",
+    "chain": "チェーンの状態",
+    "sample": "サンプルデータ",
+    "simulation": "サンドボックスの状態",
+    "height": "ブロック {height}",
+    "confirmed": "メモ #{entry} はブロック {height} で確定",
+    "simulated": "シミュレーション完了",
+    "receipt": "取引ハッシュ",
+    "refresh": "チェーンの状態を更新"
   },
   "errors": {
-    "emptyMessage": "メッセージを入力してください。", "entryMissing": "このメモは保持期間を過ぎました。別のメモを選択してください。", "walletMissing": "ライブ取引に署名するには Adena 拡張機能をインストールしてください。", "walletConnection": "Adena のロックを解除し、接続リクエストを承認してください。", "wrongNetwork": "Adena で {chain} を選び、再接続してください。", "walletChanged": "有効なアドレスが変わりました。Adena を再接続してください。", "walletRejected": "ウォレットリクエストは拒否されました。", "transactionFailed": "RealmLens の呼び出しが成功したことを確認できませんでした。再試行の前に Adena の履歴を確認してください。", "missingHash": "Adena が取引ハッシュを返しませんでした。再送の前に取引履歴を確認してください。", "confirmationPending": "取引は送信済みです。再送せずに確定状況を確認できます。", "stateUnavailable": "チェーンの状態を取得できません。再読込するか、サンドボックスを利用してください。"
+    "emptyMessage": "メッセージを入力してください。",
+    "entryMissing": "このメモは保持範囲の外です。別のメモを選択してください。",
+    "walletMissing": "ライブ取引に署名するには Adena 拡張機能をインストールしてください。",
+    "walletConnection": "Adena のロックを解除し、接続リクエストを承認してください。",
+    "wrongNetwork": "Adena で {chain} を選び、再接続してください。",
+    "walletChanged": "有効なアドレスが変わりました。Adena を再接続してください。",
+    "walletRejected": "ウォレットリクエストは拒否されました。",
+    "transactionFailed": "RealmLens の呼び出し結果を確認できませんでした。再試行の前に Adena の履歴を確認してください。",
+    "missingHash": "Adena から取引ハッシュが返されませんでした。再送の前に取引履歴を確認してください。",
+    "confirmationPending": "取引は送信済みです。確定状況を再確認できます。",
+    "stateUnavailable": "チェーンの状態を取得できません。再読込するか、サンドボックスを利用してください。"
   },
-  "guide": { "title": "一つの Realm、二つの読み方", "description": "ラボはグローバル変数を JSON として読み取り、Realm から返された Markdown を表示します。Onyx のネイティブページにも同じ Markdown が使われます。", "image": "署名、実行、永続化、描画の四段階のイラスト", "docs": "プロジェクトの文書", "native": "ネイティブ Realm を開く" },
-  "footer": { "text": "Gno.land テストネット上の独立プロジェクト。", "source": "ソースを見る" }
+  "samples": {
+    "gno": "署名した Gno の呼び出しは Realm と関数を指定します。",
+    "state": "トランザクションが確定するとパッケージ変数が保存されます。",
+    "render": "Render は保存された変数を読み、Markdown を返します。"
+  }
 }

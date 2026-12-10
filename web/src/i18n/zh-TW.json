@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "blocks": "區塊",
+    "lab": "交易實驗室",
+    "demo": "觀看示範",
+    "source": "原始碼",
+    "language": "語言",
+    "skip": "跳至交易實驗室"
+  },
+  "hero": {
+    "title": "一次 Gno 呼叫會改變什麼？",
+    "description": "留一則訊息或按讚，跟著這筆交易看清 Realm 的狀態及頁面如何更新。",
+    "try": "試做一次呼叫",
+    "native": "在 Onyx 開啟"
+  },
+  "blocks": {
+    "title": "相連的區塊",
+    "earlier": "較早的區塊",
+    "latest": "最新區塊",
+    "demo": "示範區塊",
+    "transactions": "交易筆數",
+    "time": "區塊時間",
+    "hash": "區塊雜湊",
+    "parent": "父區塊雜湊",
+    "inspect": "讀取 Realm 狀態",
+    "loading": "正在讀取區塊鏈…",
+    "unavailable": "目前無法讀取區塊標頭。",
+    "hint": "選取一個區塊，看看它如何透過父區塊雜湊指向前一個區塊。",
+    "sampleHint": "區塊取自一次本機 Gno 實驗。父區塊雜湊顯示每個區塊如何相連。"
+  },
+  "lab": {
+    "title": "交易實驗室",
+    "intro": "執行一次呼叫，看看哪些值改變了。",
+    "mode": "執行模式",
+    "sandbox": "沙盒",
+    "live": "即時",
+    "connect": "連接 Adena",
+    "connecting": "連接中…",
+    "switchNetwork": "切換至 {chain}",
+    "faucet": "領取測試代幣",
+    "install": "安裝 Adena"
+  },
+  "actions": {
+    "title": "發起呼叫",
+    "record": "寫留言",
+    "vote": "按讚",
+    "category": "類別",
+    "message": "留言",
+    "example": "填入範例",
+    "placeholder": "這筆交易改變了什麼？",
+    "demoNote": "Render 會讀取這筆交易更新的全域變數。",
+    "entry": "選擇要按讚的留言",
+    "emptyEntries": "先新增一則留言，即可按讚。",
+    "run": "執行模擬",
+    "send": "請求簽章",
+    "processing": "正在處理交易",
+    "reset": "重設沙盒",
+    "retry": "查詢已送出的交易",
+    "sandboxHint": "沙盒中的變更只會留在這個分頁。",
+    "liveHint": "即時操作會公開記錄，並用 Onyx 測試代幣支付手續費。"
+  },
+  "tags": {
+    "general": "一般",
+    "gno": "Gno",
+    "state": "狀態",
+    "render": "轉譯"
+  },
+  "pipeline": {
+    "title": "從呼叫到頁面",
+    "replay": "重播步驟",
+    "source": "查看原始碼",
+    "running": "進行中",
+    "stopped": "已停止",
+    "done": "已完成四個步驟",
+    "ready": "選取一個步驟，查看它的作用。"
+  },
+  "stages": {
+    "sign": {
+      "label": "簽章",
+      "description": "建立呼叫",
+      "note": "呼叫指定 Realm、函式及引數。即時模式由 Adena 簽署這筆呼叫。"
+    },
+    "execute": {
+      "label": "執行",
+      "description": "執行函式",
+      "note": "GnoVM 驗證輸入，並依呼叫者和區塊的資訊執行函式。"
+    },
+    "persist": {
+      "label": "持久化",
+      "description": "儲存全域狀態",
+      "note": "呼叫成功後，新的套件變數值會成為持久保存的鏈上狀態。"
+    },
+    "render": {
+      "label": "轉譯",
+      "description": "讀取新狀態",
+      "note": "Render() 讀取已儲存的變數並傳回 Markdown，gnoweb 可以直接提供對應的頁面。"
+    }
+  },
+  "state": {
+    "title": "狀態變更",
+    "changes": "比較",
+    "calls": "呼叫總數",
+    "votes": "按讚總數",
+    "entries": "近期留言",
+    "before": "變更前",
+    "after": "變更後",
+    "added": "新增",
+    "removed": "移除",
+    "variables": "已變更的變數",
+    "empty": "執行一次呼叫，比較前後兩份快照。",
+    "runFailed": "本次操作沒有產生新快照。",
+    "fetching": "等待鏈上快照…"
+  },
+  "render": {
+    "title": "Realm 留言簿",
+    "native": "開啟原生頁面",
+    "notes": "留言",
+    "more": "顯示全部留言",
+    "fewer": "收起部分留言",
+    "waiting": "等待 Render()…"
+  },
+  "status": {
+    "network": "Onyx 測試網",
+    "local": "本機節點",
+    "syncing": "正在同步區塊鏈",
+    "connected": "鏈上即時資料",
+    "stale": "上次同步資料",
+    "offline": "暫時無法讀取鏈上資料",
+    "chain": "鏈上快照",
+    "sample": "範例資料",
+    "simulation": "沙盒狀態",
+    "height": "區塊 {height}",
+    "confirmed": "留言 #{entry} 已在區塊 {height} 確認",
+    "simulated": "模擬完成",
+    "receipt": "交易雜湊",
+    "refresh": "重新整理鏈上快照"
+  },
+  "errors": {
+    "emptyMessage": "請先輸入留言。",
+    "entryMissing": "這則留言已不在保留範圍內，請選擇其他留言。",
+    "walletMissing": "請安裝 Adena 擴充功能以簽署即時交易。",
+    "walletConnection": "請解鎖 Adena 並核准連接。",
+    "wrongNetwork": "請在 Adena 選取 {chain} 後重新連接。",
+    "walletChanged": "目前使用的地址已變更，請先重新連接 Adena。",
+    "walletRejected": "錢包請求已遭拒絕。",
+    "transactionFailed": "無法確認 RealmLens 呼叫成功，重試前請查看 Adena 交易紀錄。",
+    "missingHash": "Adena 未傳回交易雜湊，請先查看交易紀錄。",
+    "confirmationPending": "交易已送出，可以再次查詢確認結果。",
+    "stateUnavailable": "目前無法讀取鏈上快照，請重新整理或繼續使用沙盒。"
+  },
+  "samples": {
+    "gno": "已簽署的 Gno 呼叫會指定 Realm 和函式。",
+    "state": "交易提交後，套件層級的變數會被持久保存。",
+    "render": "Render 讀取這些變數並傳回 Markdown。"
+  }
+}

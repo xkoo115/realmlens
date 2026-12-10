@@ -27,6 +27,14 @@ export interface Observation {
   tier: Tier
 }
 
+export interface BlockSummary {
+  height: number
+  hash: string
+  parentHash: string | null
+  time: string
+  transactions: number
+}
+
 export type Action =
   | { method: 'RecordEntry'; tag: string; message: string }
   | { method: 'UpvoteEntry'; entryId: number }

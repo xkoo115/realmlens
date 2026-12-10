@@ -1,5 +1,5 @@
-import { Braces, Check, Code2, Database, Fingerprint, Globe, Workflow } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { Braces, Check, Code2, Database, Fingerprint, Globe, Play } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import contract from '../../../gno/r/realmlens/realmlens.gno?raw'
 import type { Translation } from '../i18n'
 import { REALM_PATH } from '../lib/config'
@@ -52,10 +52,28 @@ interface Props {
 }
 
 export function PipelineVisualizer({ t, mode, run, selected, onSelect, busy, account }: Props) {
-  const selectedStage = t.stages[stages[selected].key]
+  const [replay, setReplay] = useState<{ run: Run; stage: number }>()
+  const [sourceOpen, setSourceOpen] = useState(() => window.matchMedia('(min-width: 791px)').matches)
+  const replaying = replay && replay.run === run ? replay : undefined
+  const stageIndex = replaying?.stage ?? selected
+  const progress = replaying?.stage ?? run?.stage ?? 0
+  const selectedStage = t.stages[stages[stageIndex].key]
+
+  useEffect(() => {
+    if (!replaying) return
+    const timer = window.setTimeout(() => {
+      if (replaying.stage === stages.length - 1) {
+        onSelect(replaying.stage)
+        setReplay(undefined)
+      } else {
+        setReplay({ ...replaying, stage: replaying.stage + 1 })
+      }
+    }, 650)
+    return () => window.clearTimeout(timer)
+  }, [replaying, onSelect])
   const vote = run?.action.method === 'UpvoteEntry'
   const callArgs = run ? run.action.method === 'UpvoteEntry' ? [String(run.action.entryId)] : [run.action.tag, run.action.message] : ['general', t.actions.demoNote]
-  const lines = selected === 0 ? JSON.stringify({
+  const lines = stageIndex === 0 ? JSON.stringify({
     type: '/vm.m_call',
     caller: mode === 'sandbox' ? 'sandbox' : account ?? 'g1…',
     pkg_path: REALM_PATH,
@@ -63,54 +81,54 @@ export function PipelineVisualizer({ t, mode, run, selected, onSelect, busy, acc
     args: callArgs,
   }, null, 2).split('\n').map((line, index) => ({
     line, number: index + 1, focus: line.includes('"func"'),
-  })) : excerpt(selected, vote)
+  })) : excerpt(stageIndex, vote)
 
   return (
     <section className="panel pipeline-panel" aria-labelledby="pipeline-title">
       <div className="panel-head between">
-        <div className="panel-title">
-          <span className="panel-icon"><Workflow size={18} /></span>
-          <h3 id="pipeline-title">{t.pipeline.title}</h3>
-        </div>
-        <span className={'progress-pill ' + (run?.complete ? 'ok' : '')} role="status">
-          {run?.complete ? <Check size={13} /> : <i />}
-          {busy ? t.pipeline.running : run?.failed ? t.pipeline.stopped : run?.complete ? t.pipeline.done : t.pipeline.ready}
-        </span>
+        <h3 id="pipeline-title">{t.pipeline.title}</h3>
+        {run?.complete && !busy && (
+          <button type="button" className="replay-button" onClick={() => setReplay({ run, stage: 0 })} disabled={Boolean(replaying)}>
+            <Play size={15} aria-hidden="true" />{t.pipeline.replay}
+          </button>
+        )}
       </div>
-      <p className="panel-intro">{t.pipeline.intro}</p>
-      <div className="pipeline-stages" aria-label={t.pipeline.title}>
+      <div className="pipeline-rail" aria-label={t.pipeline.title}>
+        <div className="pipeline-line" aria-hidden="true"><i style={{ inlineSize: progress / (stages.length - 1) * 100 + '%' }} /></div>
         {stages.map(({ key, icon: Icon }, index) => {
-          const completed = Boolean(run && (run.complete || run.stage > index))
-          const current = Boolean(busy && run?.stage === index)
+          const completed = Boolean(replaying ? index < replaying.stage : run && (run.complete || run.stage > index))
+          const current = Boolean((busy || replaying) && progress === index)
           return (
-            <button key={key} type="button" aria-pressed={selected === index} aria-current={current ? 'step' : undefined}
-              onClick={() => onSelect(index)} className={'stage' + (completed ? ' stage-complete' : '')}>
-              <span className="stage-top">
-                <Icon className="stage-icon" size={18} />
-                <span className="stage-number">{completed ? <Check size={14} /> : '0' + (index + 1)}</span>
-              </span>
+            <button key={key} type="button" aria-pressed={stageIndex === index} aria-current={current ? 'step' : undefined}
+              onClick={() => { setReplay(undefined); onSelect(index) }} className="stage" data-complete={completed}>
+              <span className="stage-node">{completed ? <Check size={18} aria-hidden="true" /> : <Icon size={18} aria-hidden="true" />}</span>
               <strong>{t.stages[key].label}</strong>
               <small>{t.stages[key].description}</small>
             </button>
           )
         })}
       </div>
-      <div className="code-window">
-        <div className="code-head">
-          <span><Braces size={15} />{selected === 0 ? t.pipeline.payload : 'realmlens.gno'}</span>
-          <span className="code-lang">{selected === 0 ? 'JSON' : 'Gno'}</span>
-        </div>
-        <div className="code-body" tabIndex={0} role="region" aria-label={selected === 0 ? t.pipeline.payload : 'realmlens.gno'}>
-          <pre>{lines.map(({ line, number, focus }) => (
-            <span className={'code-line' + (focus ? ' code-focus' : '')} key={number}>
-              <span className="code-number" aria-hidden>{number.toString().padStart(2, '0')}</span>
-              <code>{syntax(line.replaceAll('\t', '  '))}</code>
-              {focus && <motion.span key={String(selected) + number} className="code-scan" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }} />}
-            </span>
-          ))}</pre>
-        </div>
+      <div className="stage-explanation">
+        <strong>{selectedStage.label}</strong>
+        <p>{selectedStage.note}</p>
       </div>
-      <p className="stage-note">{selectedStage.note}</p>
+      <details className="pipeline-source" open={sourceOpen} onToggle={(event) => setSourceOpen(event.currentTarget.open)}>
+        <summary><Braces size={16} aria-hidden="true" />{t.pipeline.source}</summary>
+        <div className="code-window" dir="ltr">
+          <div className="code-head"><span>{stageIndex === 0 ? 'MsgCall' : 'realmlens.gno'}</span><span>{stageIndex === 0 ? 'JSON' : 'Gno'}</span></div>
+          <div className="code-body" tabIndex={0} role="region" aria-label={stageIndex === 0 ? 'MsgCall' : 'realmlens.gno'}>
+            <pre>{lines.map(({ line, number, focus }) => (
+              <span className={'code-line' + (focus ? ' code-focus' : '')} key={number}>
+                <span className="code-number" aria-hidden="true">{number.toString().padStart(2, '0')}</span>
+                <code>{syntax(line.replaceAll('\\t', '  '))}</code>
+              </span>
+            ))}</pre>
+          </div>
+        </div>
+      </details>
+      <p className="pipeline-status" role="status">
+        {busy || replaying ? t.pipeline.running : run?.failed ? t.pipeline.stopped : run?.complete ? t.pipeline.done : t.pipeline.ready}
+      </p>
     </section>
   )
 }

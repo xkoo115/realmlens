@@ -2,18 +2,18 @@
 
 # RealmLens
 
-[Open the lab](https://xkoo115.github.io/realmlens/) · [Watch the 2:20 demo](https://xkoo115.github.io/realmlens/demo/) · [Native Onyx Realm](https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens) · [Live formatting package](https://onyx.testnets.gno.land/p/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/lensfmt) · [简体中文](README.zh-CN.md)
+[Open the lab](https://xkoo115.github.io/realmlens/) · [Watch the captioned demo](https://xkoo115.github.io/realmlens/demo/) · [Native Onyx Realm](https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens) · [Live formatting package](https://onyx.testnets.gno.land/p/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/lensfmt) · [简体中文](README.zh-CN.md)
 
 RealmLens is an interactive Gno.land testnet lab for learning how a transaction becomes persistent state and a native web page. Write a public note or upvote one to follow four stages, inspect the changed variables, and compare the realm's Markdown before and after.
 
-The English demo shows the Sandbox, a real Onyx call signed with `gnokey`, and the same committed note in both the lab and the native page.
+The English demo walks through linked blocks, the Sandbox, and a real Onyx call signed with `gnokey`. It has built-in English captions and a downloadable VTT track.
 
 ## Try it
 
-1. Open **The lab** and stay in **Sandbox**. Select **Use example**, then **Run simulation**. The sandbox forks the latest readable Onyx snapshot, or a labeled sample when the RPC is unavailable. Changes are isolated in the tab. **Reset sandbox** returns to the latest available chain snapshot.
-2. Choose an execution stage to inspect the Gno source. **Changes** shows the affected globals and entry IDs. **JSON** shows the full snapshot. Under **Render preview**, compare **Before** and **After**, or view the raw Markdown.
+1. Select a block to see its transaction count, hash, and parent hash. Follow the linked nodes or open **Demo block** to jump to the recorded Onyx call. The explorer shows a labeled window from a recorded local Gno session while RPC headers are unavailable.
+2. In **Sandbox**, select **Use example**, then **Run simulation**. Follow the four stages and replay them at any time. Compare the paired bars and notebook before and after the call. **Show source**, **JSON**, and **Markdown** expose the underlying data. Sandbox changes stay in the tab.
 3. To make a real call, install [Adena](https://adena.app/), choose **Live**, and connect. Select or add Onyx (`onyx-1`) and get test GNOT from the [faucet](https://faucet.gno.land/). The wallet displays the testnet fee and storage deposit for your approval. Live notes and votes are public.
-4. Open the **Native realm** to see the committed data in gnoweb. The language selector supports English, 简体中文, and 日本語. You can share a language directly with `?lang=en`, `?lang=zh`, or `?lang=ja`. The native realm serves English Markdown.
+4. Choose English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português, Français, Italiano, Русский, or العربية. Arabic uses a right-to-left layout. You can share a language directly with URLs such as `?lang=ar` or `?lang=zh-TW`. The native realm serves English Markdown.
 
 ## Architecture
 
@@ -23,12 +23,12 @@ The English demo shows the Sandbox, a real Onyx call signed with `gnokey`, and t
 | --- | --- |
 | [lensfmt](gno/p/lensfmt) | Pure Gno package for bounded Unicode text and safe JSON and Markdown formatting. |
 | [realmlens](gno/r/realmlens) | Public Gno Realm with crossing write methods, package-level state, and a native `Render`. |
-| [React + Vite lab](web) | Adena calls, a wallet-free simulator, real source excerpts, snapshot diff, three locales, and native Markdown preview. |
-| [Vercel RPC proxy](web/api/rpc.ts) | Allow-lists the two RealmLens queries, the current chain height, and transaction receipts. The GitHub Pages build calls Onyx's CORS-enabled RPC directly. |
+| [React + Vite lab](web) | Linked block headers, Adena calls, a wallet-free simulator, replayable stages, visual state comparisons, and eleven locales. |
+| [Vercel RPC proxy](web/api/rpc.ts) | Allow-lists the two RealmLens queries, the current chain height, a four-block header window, and transaction receipts. The GitHub Pages build calls Onyx's CORS-enabled RPC directly. |
 
-`RecordEntry` saves a note with a monotonically increasing ID and the committing block height. The realm retains the latest 50 notes, each limited to 140 Unicode code points. `UpvoteEntry` updates an entry and the lifetime vote count. A successful write emits an event containing the affected entry ID. The lab checks the wallet's transaction hash against that event and pins the result to the transaction's block. Other transactions in the same block can also appear in its snapshot.
+`RecordEntry` saves a note with a monotonically increasing ID and the committing block height. The realm retains the latest 50 notes, each limited to 140 Unicode code points. `UpvoteEntry` updates an entry and the lifetime vote count. A successful write emits an event containing the affected entry ID. The lab checks the wallet's transaction hash against that event and reads the state after confirmation. The receipt identifies the transaction's block and entry.
 
-`GetSnapshotJSON()` and `Render("")` read the same package globals at one block height. The four stages show relevant source excerpts and observable state transitions. The Gno packages and the web lab share the same limits and snapshot shape.
+`GetSnapshotJSON()` and `Render("")` read the same package globals. The explorer links blocks by matching each parent hash with the preceding header. Its recorded local window includes observations captured on either side of a confirmed vote.
 
 ## Run locally
 
@@ -66,4 +66,4 @@ For a static host, set `VITE_RPC_URL` to `https://rpc.onyx.testnets.gno.land` an
 
 RealmLens is an independent [Gnome Tavern Hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail) project. Code is [MIT licensed](LICENSE). The three project images were supplied for the entry.
 
-The lab uses React, Vite, Tailwind CSS, Motion, Lucide, react-markdown, and remark-gfm. Inter and IBM Plex Mono are distributed under their respective SIL Open Font Licenses. [Font licenses](web/public/licenses/)
+The lab uses React, Vite, Tailwind CSS, and Lucide. Instrument Sans, Archivo Narrow, and IBM Plex Mono are distributed under their respective SIL Open Font Licenses. [Font licenses](web/public/licenses/)

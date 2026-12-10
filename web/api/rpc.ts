@@ -15,6 +15,14 @@ function allowed(input: unknown) {
   if (jsonrpc !== '2.0' || typeof id !== 'number' || !params || typeof params !== 'object') return false
   if (Array.isArray(params)) return false
   if (method === 'abci_info') return Object.keys(params).length === 0
+  if (method === 'blockchain') {
+    const { minHeight, maxHeight } = params
+    if (Object.keys(params).length !== 2 ||
+      typeof minHeight !== 'string' || !/^[1-9]\d{0,14}$/.test(minHeight) ||
+      typeof maxHeight !== 'string' || !/^[1-9]\d{0,14}$/.test(maxHeight)) return false
+    const distance = Number(maxHeight) - Number(minHeight)
+    return distance >= 0 && distance < 4
+  }
   if (method === 'tx') {
     return Object.keys(params).length === 1 &&
       typeof params.hash === 'string' && /^[A-Za-z0-9+/]{43}=$/.test(params.hash)

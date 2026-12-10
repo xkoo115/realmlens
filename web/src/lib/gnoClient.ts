@@ -1,5 +1,5 @@
-import { REALM_PATH, RPC_URL } from './config'
-import { LabError, type Method, type Observation, type Receipt, type Snapshot } from './types'
+import { CHAIN_ID, REALM_PATH, RPC_URL } from './config'
+import { LabError, type BlockSummary, type Method, type Observation, type Receipt, type Snapshot } from './types'
 
 interface RpcEnvelope<T> {
   result?: T
@@ -76,22 +76,65 @@ function isSnapshot(state: unknown): state is Snapshot {
       typeof entry.tag === 'string' && typeof entry.message === 'string')
 }
 
-export async function fetchObservation(signal?: AbortSignal, atHeight?: number): Promise<Observation> {
-  const height = atHeight ?? Number((await rpc<{ response: { LastBlockHeight: string } }>(
+export async function fetchObservation(signal?: AbortSignal): Promise<Observation> {
+  const height = Number((await rpc<{ response: { LastBlockHeight: string } }>(
     'abci_info', {}, signal,
   )).response.LastBlockHeight)
   if (!unsignedInteger(height) || height === 0) throw new RpcError('Missing block height')
 
   // SDK queries read the post-commit version identified by this height.
-  const [evaluation, markdown] = await Promise.all([
-    abciQuery('vm/qeval_json', REALM_PATH + '.GetSnapshotJSON()', height, signal),
+  const [state, markdown] = await Promise.all([
+    fetchRealmState(height, signal),
     abciQuery('vm/qrender', REALM_PATH + ':', height, signal),
   ])
+  return { height, state, markdown, tier: 'chain' }
+}
+
+async function fetchRealmState(height: number, signal?: AbortSignal): Promise<Snapshot> {
+  const evaluation = await abciQuery('vm/qeval_json', REALM_PATH + '.GetSnapshotJSON()', height, signal)
   const packed = JSON.parse(evaluation).results?.[0]?.V?.value
   if (typeof packed !== 'string') throw new RpcError('Missing realm snapshot')
   const state: unknown = JSON.parse(packed)
   if (!isSnapshot(state)) throw new RpcError('Invalid realm snapshot')
-  return { height, state, markdown, tier: 'chain' }
+  return state
+}
+
+interface BlockMeta {
+  block_id?: { hash?: string }
+  header?: {
+    chain_id?: string
+    height?: string
+    last_block_id?: { hash?: string }
+    num_txs?: string
+    time?: string
+  }
+}
+
+export const BLOCK_WINDOW = 4
+
+function hexHash(value: string) {
+  const normalized = normalizeHash(value)
+  if (!normalized) return null
+  return Array.from(atob(normalized), (byte) => byte.charCodeAt(0).toString(16).padStart(2, '0')).join('')
+}
+
+export async function fetchBlocks(end: number, signal?: AbortSignal): Promise<BlockSummary[]> {
+  const start = Math.max(1, end - BLOCK_WINDOW + 1)
+  const result = await rpc<{ block_metas: BlockMeta[] | null }>(
+    'blockchain', { minHeight: String(start), maxHeight: String(end) }, signal,
+  )
+  const blocks = (result.block_metas ?? []).flatMap(({ block_id, header }) => {
+    if (!header || header.chain_id !== CHAIN_ID) return []
+    const hash = hexHash(block_id?.hash ?? '')
+    const height = Number(header.height)
+    const transactions = Number(header.num_txs)
+    const time = header.time
+    if (!hash || !unsignedInteger(height) || height < start || height > end ||
+      !unsignedInteger(transactions) || !time || !Number.isFinite(Date.parse(time))) return []
+    return [{ hash, height, transactions, time, parentHash: hexHash(header.last_block_id?.hash ?? '') }]
+  }).sort((a, b) => a.height - b.height)
+  if (blocks.length === 0) throw new RpcError('Missing block headers')
+  return blocks
 }
 
 interface GnoEvent {

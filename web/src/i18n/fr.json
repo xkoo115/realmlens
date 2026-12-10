@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "blocks": "Blocs",
+    "lab": "Laboratoire de transactions",
+    "demo": "Voir la démo",
+    "source": "Code source",
+    "language": "Langue",
+    "skip": "Aller au laboratoire de transactions"
+  },
+  "hero": {
+    "title": "Que change un appel Gno ?",
+    "description": "Suivez une note ou un vote, de la transaction jusqu’à l’état du Realm et à la page qu’elle met à jour.",
+    "try": "Essayer un appel",
+    "native": "Ouvrir sur Onyx"
+  },
+  "blocks": {
+    "title": "Blocs liés",
+    "earlier": "Blocs précédents",
+    "latest": "Les plus récents",
+    "demo": "Bloc de la démo",
+    "transactions": "Transactions",
+    "time": "Heure du bloc",
+    "hash": "Empreinte du bloc",
+    "parent": "Empreinte du bloc parent",
+    "inspect": "Lire l’état du Realm",
+    "loading": "Lecture de la chaîne…",
+    "unavailable": "Les en-têtes des blocs sont temporairement indisponibles.",
+    "hint": "Sélectionnez un bloc pour voir comment l’empreinte du parent le relie au bloc précédent.",
+    "sampleHint": "Ces blocs ont été enregistrés sur un nœud Gno local. L’empreinte du parent montre comment chaque bloc est relié."
+  },
+  "lab": {
+    "title": "Laboratoire de transactions",
+    "intro": "Exécutez un appel et observez les valeurs qui changent.",
+    "mode": "Mode d’exécution",
+    "sandbox": "Bac à sable",
+    "live": "En direct",
+    "connect": "Connecter Adena",
+    "connecting": "Connexion…",
+    "switchNetwork": "Passer à {chain}",
+    "faucet": "Obtenir des jetons de test",
+    "install": "Installer Adena"
+  },
+  "actions": {
+    "title": "Faire un appel",
+    "record": "Écrire une note",
+    "vote": "Voter",
+    "category": "Catégorie",
+    "message": "Message",
+    "example": "Utiliser un exemple",
+    "placeholder": "Qu’a changé la transaction ?",
+    "demoNote": "Render lit les variables globales que la transaction a mises à jour.",
+    "entry": "Note à soutenir",
+    "emptyEntries": "Écrivez d’abord une note pour pouvoir voter.",
+    "run": "Lancer la simulation",
+    "send": "Demander la signature",
+    "processing": "Transaction en cours",
+    "reset": "Réinitialiser le bac à sable",
+    "retry": "Vérifier la transaction envoyée",
+    "sandboxHint": "Les modifications du bac à sable restent dans cet onglet.",
+    "liveHint": "Les actions en direct sont publiques et les frais sont payés en jetons de test Onyx."
+  },
+  "tags": {
+    "general": "Général",
+    "gno": "Gno",
+    "state": "État",
+    "render": "Rendu"
+  },
+  "pipeline": {
+    "title": "De l’appel à la page",
+    "replay": "Rejouer les étapes",
+    "source": "Voir le code source",
+    "running": "En cours",
+    "stopped": "Arrêté",
+    "done": "Quatre étapes terminées",
+    "ready": "Sélectionnez une étape pour voir son rôle."
+  },
+  "stages": {
+    "sign": {
+      "label": "Signer",
+      "description": "Construire l’appel",
+      "note": "L’appel désigne un Realm, une fonction et ses arguments. En mode direct, Adena signe cet appel."
+    },
+    "execute": {
+      "label": "Exécuter",
+      "description": "Exécuter la fonction",
+      "note": "GnoVM valide les entrées et exécute la fonction avec le contexte de l’appelant et du bloc."
+    },
+    "persist": {
+      "label": "Enregistrer",
+      "description": "Sauvegarder l’état global",
+      "note": "Si l’appel réussit, les nouvelles valeurs du paquet sont conservées sur la chaîne."
+    },
+    "render": {
+      "label": "Afficher",
+      "description": "Lire le nouvel état",
+      "note": "Render() lit les variables sauvegardées et renvoie du Markdown que gnoweb peut servir directement."
+    }
+  },
+  "state": {
+    "title": "Évolution de l’état",
+    "changes": "Comparer",
+    "calls": "Total des appels",
+    "votes": "Total des votes",
+    "entries": "Notes récentes",
+    "before": "Avant",
+    "after": "Après",
+    "added": "Ajouté",
+    "removed": "Supprimé",
+    "variables": "Variables modifiées",
+    "empty": "Exécutez un appel pour comparer les deux états.",
+    "runFailed": "Cet appel n’a créé aucun nouvel état.",
+    "fetching": "En attente d’un état de la chaîne…"
+  },
+  "render": {
+    "title": "Carnet du Realm",
+    "native": "Ouvrir la page native",
+    "notes": "Notes",
+    "more": "Afficher toutes les notes",
+    "fewer": "Afficher moins de notes",
+    "waiting": "En attente de Render()…"
+  },
+  "status": {
+    "network": "Réseau de test Onyx",
+    "local": "Nœud local",
+    "syncing": "Synchronisation de la chaîne",
+    "connected": "Données en direct",
+    "stale": "Dernières données synchronisées",
+    "offline": "Chaîne indisponible",
+    "chain": "État de la chaîne",
+    "sample": "Données d’exemple",
+    "simulation": "État du bac à sable",
+    "height": "Bloc {height}",
+    "confirmed": "Note nº {entry} confirmée au bloc {height}",
+    "simulated": "Simulation terminée",
+    "receipt": "Empreinte de la transaction",
+    "refresh": "Actualiser l’état de la chaîne"
+  },
+  "errors": {
+    "emptyMessage": "Saisissez d’abord un message.",
+    "entryMissing": "Cette note n’est plus disponible. Sélectionnez une autre note.",
+    "walletMissing": "Installez l’extension Adena pour signer une transaction en direct.",
+    "walletConnection": "Déverrouillez Adena et acceptez la demande de connexion.",
+    "wrongNetwork": "Sélectionnez {chain} dans Adena et reconnectez-vous.",
+    "walletChanged": "L’adresse active a changé. Reconnectez Adena avant l’envoi.",
+    "walletRejected": "La demande au portefeuille a été refusée.",
+    "transactionFailed": "Impossible de confirmer l’appel RealmLens. Vérifiez l’historique Adena avant de réessayer.",
+    "missingHash": "Adena n’a pas renvoyé d’empreinte de transaction. Consultez l’historique avant un nouvel envoi.",
+    "confirmationPending": "La transaction est envoyée. Vous pouvez vérifier sa confirmation.",
+    "stateUnavailable": "L’état de la chaîne est indisponible. Actualisez la page ou continuez dans le bac à sable."
+  },
+  "samples": {
+    "gno": "Un appel Gno signé désigne un Realm et une fonction.",
+    "state": "Les variables du paquet sont conservées lorsque la transaction est validée.",
+    "render": "Render lit ces variables et renvoie du Markdown."
+  }
+}

@@ -34,11 +34,11 @@ export function ActionPanel({ t, mode, entries, readyToWrite, busy, onSubmit }: 
   return (
     <section className="panel action-panel" aria-labelledby="action-title">
       <div className="panel-head">
-        <span className="panel-icon"><FlaskConical size={18} /></span>
+        <span className="panel-icon"><FlaskConical size={18} aria-hidden="true" /></span>
         <h3 id="action-title">{t.actions.title}</h3>
       </div>
       <form onSubmit={submit} className="action-form">
-        <div className="segmented action-tabs" aria-label={t.actions.title}>
+        <div className="segmented action-tabs" role="group" aria-label={t.actions.title}>
           <button type="button" aria-pressed={!vote} disabled={busy} onClick={() => setMethod('RecordEntry')}>
             <SquarePen size={15} />{t.actions.record}
           </button>
@@ -57,7 +57,7 @@ export function ActionPanel({ t, mode, entries, readyToWrite, busy, onSubmit }: 
                 <ChevronDown size={15} aria-hidden />
               </div>
             ) : <p className="small-hint">{t.actions.emptyEntries}</p>}
-            {!!options.length && <p className="entry-excerpt">{options.find(({ id }) => id === entryId)?.message}</p>}
+            {!!options.length && <p className="entry-excerpt" dir="auto">{options.find(({ id }) => id === entryId)?.message}</p>}
           </div>
         ) : (
           <>
@@ -77,7 +77,7 @@ export function ActionPanel({ t, mode, entries, readyToWrite, busy, onSubmit }: 
                   {t.actions.example}
                 </button>
               </div>
-              <textarea id="message" value={message} placeholder={t.actions.placeholder} disabled={busy}
+              <textarea id="message" value={message} placeholder={t.actions.placeholder} disabled={busy} dir="auto"
                 onChange={(event) => setMessage(Array.from(event.target.value).slice(0, MAX_MESSAGE).join(''))} rows={3} />
               <span className="char-count">{Array.from(message).length}/{MAX_MESSAGE}</span>
             </div>
@@ -86,7 +86,7 @@ export function ActionPanel({ t, mode, entries, readyToWrite, busy, onSubmit }: 
         <div className="form-footer">
           <button type="submit" className="button button-primary action-send" disabled={busy || !readyToWrite || (vote && entryId === undefined)}>
             {busy ? t.actions.processing : mode === 'sandbox' ? t.actions.run : t.actions.send}
-            {busy ? <LoaderCircle size={16} className="spinner" /> : <ArrowRight size={16} />}
+            {busy ? <LoaderCircle size={16} className="spinner" /> : <ArrowRight size={16} className="directional" />}
           </button>
           <p className="small-hint">{mode === 'sandbox' ? t.actions.sandboxHint : t.actions.liveHint}</p>
         </div>

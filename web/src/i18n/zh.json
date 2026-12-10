@@ -1,37 +1,156 @@
 {
-  "nav": { "lab": "实验室", "guide": "工作原理", "source": "源代码", "language": "语言", "skip": "跳至实验室" },
-  "hero": { "eyebrow": "ONYX 测试网交互实验室", "line1": "亲眼见证", "line2": "链上状态成形。", "description": "从钱包签名到数据持久化，再到链上原生页面，跟随一笔 Gno 交易走完整个流程。", "try": "进入实验室", "native": "打开 Onyx 原生页面" },
-  "concepts": {
-    "platform": "平台", "platformValue": "Gno.land", "platformDescription": "Onyx 测试网",
-    "language": "语言", "languageValue": "Gno", "languageDescription": "采用 Go 风格的智能合约",
-    "token": "测试代币", "tokenValue": "GNOT", "tokenDescription": "可从水龙头免费领取"
+  "nav": {
+    "blocks": "区块",
+    "lab": "交易实验室",
+    "demo": "观看演示",
+    "source": "源代码",
+    "language": "语言",
+    "skip": "跳到交易实验室"
   },
-  "lab": { "title": "交易实验室", "intro": "写一条留言或点个赞，观察链上状态如何变化。", "mode": "执行模式", "sandbox": "沙盒", "live": "实时", "connect": "连接 Adena", "connecting": "正在连接…", "switchNetwork": "切换至 {chain}", "faucet": "领取测试代币", "install": "安装 Adena" },
+  "hero": {
+    "title": "一次 Gno 调用会改变什么？",
+    "description": "写一条留言或点个赞，跟着这笔交易看清 Realm 状态和页面如何更新。",
+    "try": "试一次调用",
+    "native": "打开 Onyx 页面"
+  },
+  "blocks": {
+    "title": "相连的区块",
+    "earlier": "更早的区块",
+    "latest": "最新区块",
+    "demo": "演示区块",
+    "transactions": "交易数",
+    "time": "出块时间",
+    "hash": "区块哈希",
+    "parent": "父区块哈希",
+    "inspect": "读取 Realm 状态",
+    "loading": "正在读取区块链…",
+    "unavailable": "暂时无法读取区块头。",
+    "hint": "选择一个区块，查看它如何通过父哈希指向前一个区块。",
+    "sampleHint": "区块取自一次本地 Gno 实验。父区块哈希说明了每个区块如何相连。"
+  },
+  "lab": {
+    "title": "交易实验室",
+    "intro": "运行一次调用，观察哪些值发生了变化。",
+    "mode": "执行模式",
+    "sandbox": "沙盒",
+    "live": "实时",
+    "connect": "连接 Adena",
+    "connecting": "正在连接…",
+    "switchNetwork": "切换至 {chain}",
+    "faucet": "领取测试代币",
+    "install": "安装 Adena"
+  },
   "actions": {
-    "title": "操作面板", "record": "写留言", "vote": "点赞", "category": "类别", "message": "留言", "example": "填入示例", "placeholder": "你对链上状态有什么新发现？",
+    "title": "发起调用",
+    "record": "写留言",
+    "vote": "点赞",
+    "category": "类别",
+    "message": "留言",
+    "example": "填入示例",
+    "placeholder": "这笔交易改变了什么？",
     "demoNote": "Render 读取的正是交易更新的那些全局变量。",
-    "entry": "选择要点赞的留言", "emptyEntries": "先写一条留言，才可以点赞。",
-    "run": "运行模拟", "send": "请求签名", "processing": "交易处理中", "reset": "重置沙盒", "retry": "查询已提交交易",
-    "sandboxHint": "沙盒中的变更仅保留在本次会话。", "liveHint": "实时操作会公开记录，并消耗 Onyx 测试网手续费。"
+    "entry": "选择要点赞的留言",
+    "emptyEntries": "先写一条留言，才可以点赞。",
+    "run": "运行模拟",
+    "send": "请求签名",
+    "processing": "交易处理中",
+    "reset": "重置沙盒",
+    "retry": "查询已提交交易",
+    "sandboxHint": "沙盒变更保留在这个标签页里。",
+    "liveHint": "实时操作会公开记录，并用 Onyx 测试代币支付手续费。"
   },
-  "tags": { "general": "一般", "gno": "Gno", "state": "状态", "render": "渲染" },
-  "pipeline": { "title": "交易执行流程", "intro": "选择一个阶段，查看相关代码和说明。", "ready": "等待运行", "running": "进行中", "done": "已完成 4 / 4", "stopped": "已停止", "payload": "MsgCall 调用参数", "walletPreview": "Adena 会请你为这组调用参数签名。", "sandboxPreview": "沙盒会在本地按相同格式构造调用参数。", "liveRead": "交易确认后，事件会将交易哈希关联到具体的留言。" },
+  "tags": {
+    "general": "一般",
+    "gno": "Gno",
+    "state": "状态",
+    "render": "渲染"
+  },
+  "pipeline": {
+    "title": "从调用到页面",
+    "replay": "重播各步骤",
+    "source": "查看源代码",
+    "running": "进行中",
+    "stopped": "已停止",
+    "done": "四个步骤已完成",
+    "ready": "选择一个步骤，查看它的作用。"
+  },
   "stages": {
-    "sign": { "label": "签名", "description": "构造调用", "note": "调用参数包含 Realm、跨域函数和实参。在实时模式下，由 Adena 对调用签名。" },
-    "execute": { "label": "执行", "description": "GnoVM 运行调用", "note": "虚拟机执行函数，验证传入参数，并读取调用者与区块上下文。" },
-    "persist": { "label": "持久化", "description": "保存 Realm 全局变量", "note": "调用成功后，修改过的包级全局变量会被提交。JSON 快照直接读取这些变量。" },
-    "render": { "label": "渲染", "description": "读取原生 Markdown", "note": "Render() 读取已经提交的全局变量并返回 Markdown。Gnoweb 可直接从 Realm 提供原生页面。" }
+    "sign": {
+      "label": "签名",
+      "description": "构造调用",
+      "note": "调用参数指定 Realm、函数和实参。实时模式由 Adena 为这笔调用签名。"
+    },
+    "execute": {
+      "label": "执行",
+      "description": "运行函数",
+      "note": "GnoVM 检查输入，并在调用者和区块的上下文中执行函数。"
+    },
+    "persist": {
+      "label": "持久化",
+      "description": "保存全局状态",
+      "note": "调用成功后，包级全局变量的新值会成为持久保存的链上状态。"
+    },
+    "render": {
+      "label": "渲染",
+      "description": "读取新状态",
+      "note": "Render() 读取已保存的变量并返回 Markdown，gnoweb 可以直接提供相应页面。"
+    }
   },
-  "state": { "title": "状态检查器", "changes": "变更", "json": "JSON", "calls": "调用总数", "votes": "点赞总数", "entries": "留言", "variable": "变量", "before": "变更前", "after": "变更后", "empty": "运行一次操作即可查看哪些变量发生了变化。", "fetching": "正在读取链上快照…", "added": "新增", "removed": "移除", "showing": "读取自区块 {height}", "runFailed": "本次操作没有生成新的快照。" },
-  "render": { "title": "渲染预览", "native": "原生 Realm", "rendered": "页面", "markdown": "Markdown", "before": "变更前", "after": "变更后", "waiting": "正在等待 Render()…" },
+  "state": {
+    "title": "状态变化",
+    "changes": "对比",
+    "calls": "调用总数",
+    "votes": "点赞总数",
+    "entries": "最近留言",
+    "before": "变更前",
+    "after": "变更后",
+    "added": "新增",
+    "removed": "移除",
+    "variables": "发生变化的变量",
+    "empty": "运行一次调用，对比前后两份快照。",
+    "runFailed": "本次操作没有生成新快照。",
+    "fetching": "正在等待链上快照…"
+  },
+  "render": {
+    "title": "Realm 留言簿",
+    "native": "打开原生页面",
+    "notes": "留言",
+    "more": "显示全部留言",
+    "fewer": "收起部分留言",
+    "waiting": "正在等待 Render()…"
+  },
   "status": {
-    "network": "Onyx 测试网", "local": "本地节点", "syncing": "正在同步链上数据", "connected": "链上实时数据", "stale": "上次同步数据", "offline": "暂时无法读取链",
-    "chain": "链上快照", "sample": "示例数据", "simulation": "沙盒结果", "height": "区块 {height}",
-    "confirmed": "已在区块 {height} 确认 · 留言 #{entry}", "simulated": "模拟完成", "receipt": "交易哈希", "refresh": "刷新链上快照"
+    "network": "Onyx 测试网",
+    "local": "本地节点",
+    "syncing": "正在同步链上数据",
+    "connected": "链上实时数据",
+    "stale": "上次同步数据",
+    "offline": "暂时无法读取链",
+    "chain": "链上快照",
+    "sample": "示例数据",
+    "simulation": "沙盒状态",
+    "height": "区块 {height}",
+    "confirmed": "留言 #{entry} 已在区块 {height} 确认",
+    "simulated": "模拟完成",
+    "receipt": "交易哈希",
+    "refresh": "刷新链上快照"
   },
   "errors": {
-    "emptyMessage": "请先输入留言。", "entryMissing": "这条留言已不在保留范围内，请重新选择。", "walletMissing": "请安装 Adena 扩展以签署实时交易。", "walletConnection": "请解锁 Adena 并同意连接请求。", "wrongNetwork": "请在 Adena 中选择 {chain} 后重新连接。", "walletChanged": "当前钱包地址已变更，请重新连接 Adena 后再发送。", "walletRejected": "钱包请求已被拒绝。", "transactionFailed": "无法确认交易已成功调用 RealmLens。重试前请查看 Adena 的交易历史。", "missingHash": "Adena 没有返回交易哈希。再次发送前请查看其历史记录。", "confirmationPending": "交易已提交。可以再次查询确认结果，无需重新发送。", "stateUnavailable": "暂时无法读取链上快照。请刷新，或继续使用沙盒。"
+    "emptyMessage": "请先输入留言。",
+    "entryMissing": "这条留言已不在保留范围内，请重新选择。",
+    "walletMissing": "请安装 Adena 扩展以签署实时交易。",
+    "walletConnection": "请解锁 Adena 并同意连接请求。",
+    "wrongNetwork": "请在 Adena 中选择 {chain} 后重新连接。",
+    "walletChanged": "当前钱包地址已变更，请重新连接 Adena 后再发送。",
+    "walletRejected": "钱包请求已被拒绝。",
+    "transactionFailed": "无法确认本次调用成功，重试前请查看 Adena 的交易历史。",
+    "missingHash": "Adena 没有返回交易哈希，再次发送前请查看历史记录。",
+    "confirmationPending": "交易已发送，可再次查询确认结果。",
+    "stateUnavailable": "暂时无法读取链上快照，请刷新或继续使用沙盒。"
   },
-  "guide": { "title": "同一个 Realm，两种读取方式", "description": "实验室查询全局变量的 JSON 快照，并展示 Realm 返回的 Markdown。Onyx 原生页面也直接使用同一份 Markdown。", "image": "签名、执行、持久化和渲染的四阶段示意图", "docs": "阅读项目文档", "native": "访问原生 Realm" },
-  "footer": { "text": "基于 Gno.land 测试网的独立项目。", "source": "查看源代码" }
+  "samples": {
+    "gno": "已签名的 Gno 调用指定了 Realm 和函数。",
+    "state": "交易提交后，包级变量会被持久保存。",
+    "render": "Render 读取这些变量并返回 Markdown。"
+  }
 }

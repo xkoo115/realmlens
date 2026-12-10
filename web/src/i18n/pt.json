@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "blocks": "Blocos",
+    "lab": "Laboratório de transações",
+    "demo": "Ver demonstração",
+    "source": "Código-fonte",
+    "language": "Idioma",
+    "skip": "Ir para o laboratório de transações"
+  },
+  "hero": {
+    "title": "O que uma chamada Gno muda?",
+    "description": "Acompanhe uma nota ou um voto desde a transação até o estado do Realm e a página que ela atualiza.",
+    "try": "Testar uma chamada",
+    "native": "Abrir no Onyx"
+  },
+  "blocks": {
+    "title": "Blocos encadeados",
+    "earlier": "Blocos anteriores",
+    "latest": "Mais recentes",
+    "demo": "Bloco da demonstração",
+    "transactions": "Transações",
+    "time": "Horário do bloco",
+    "hash": "Hash do bloco",
+    "parent": "Hash do bloco pai",
+    "inspect": "Ler o estado do Realm",
+    "loading": "Lendo a blockchain…",
+    "unavailable": "Os cabeçalhos dos blocos estão temporariamente indisponíveis.",
+    "hint": "Selecione um bloco para ver como o hash do bloco pai aponta para o anterior.",
+    "sampleHint": "Estes blocos vieram de um nó Gno local. O hash do bloco pai mostra como cada bloco se conecta ao anterior."
+  },
+  "lab": {
+    "title": "Laboratório de transações",
+    "intro": "Execute uma chamada e veja quais valores mudam.",
+    "mode": "Modo de execução",
+    "sandbox": "Simulação",
+    "live": "Ao vivo",
+    "connect": "Conectar Adena",
+    "connecting": "Conectando…",
+    "switchNetwork": "Mudar para {chain}",
+    "faucet": "Obter tokens de teste",
+    "install": "Instalar Adena"
+  },
+  "actions": {
+    "title": "Fazer uma chamada",
+    "record": "Escrever uma nota",
+    "vote": "Votar",
+    "category": "Categoria",
+    "message": "Mensagem",
+    "example": "Usar exemplo",
+    "placeholder": "O que a transação mudou?",
+    "demoNote": "Render lê as mesmas variáveis globais que a transação atualiza.",
+    "entry": "Nota para votar",
+    "emptyEntries": "Escreva uma nota antes de votar.",
+    "run": "Executar simulação",
+    "send": "Solicitar assinatura",
+    "processing": "Transação em andamento",
+    "reset": "Reiniciar simulação",
+    "retry": "Consultar transação enviada",
+    "sandboxHint": "As alterações da simulação ficam nesta aba.",
+    "liveHint": "Ações ao vivo são públicas e pagam taxas em tokens de teste do Onyx."
+  },
+  "tags": {
+    "general": "Geral",
+    "gno": "Gno",
+    "state": "Estado",
+    "render": "Renderização"
+  },
+  "pipeline": {
+    "title": "Da chamada à página",
+    "replay": "Repetir as etapas",
+    "source": "Ver código",
+    "running": "Em andamento",
+    "stopped": "Interrompido",
+    "done": "Quatro etapas concluídas",
+    "ready": "Selecione uma etapa para ver o que ela faz."
+  },
+  "stages": {
+    "sign": {
+      "label": "Assinar",
+      "description": "Montar a chamada",
+      "note": "A chamada identifica o Realm, a função e seus argumentos. No modo ao vivo, Adena assina a chamada."
+    },
+    "execute": {
+      "label": "Executar",
+      "description": "Rodar a função",
+      "note": "A GnoVM valida as entradas e executa a função no contexto do remetente e do bloco."
+    },
+    "persist": {
+      "label": "Salvar",
+      "description": "Persistir o estado global",
+      "note": "Quando a chamada é bem-sucedida, os novos valores das variáveis do pacote ficam registrados na blockchain."
+    },
+    "render": {
+      "label": "Renderizar",
+      "description": "Ler o novo estado",
+      "note": "Render() lê as variáveis salvas e retorna Markdown que o gnoweb pode servir diretamente."
+    }
+  },
+  "state": {
+    "title": "Alterações de estado",
+    "changes": "Comparar",
+    "calls": "Total de chamadas",
+    "votes": "Total de votos",
+    "entries": "Notas recentes",
+    "before": "Antes",
+    "after": "Depois",
+    "added": "Adicionado",
+    "removed": "Removido",
+    "variables": "Variáveis alteradas",
+    "empty": "Execute uma chamada para comparar os dois estados.",
+    "runFailed": "Esta execução não gerou um novo estado.",
+    "fetching": "Aguardando o estado da blockchain…"
+  },
+  "render": {
+    "title": "Caderno do Realm",
+    "native": "Abrir página nativa",
+    "notes": "Notas",
+    "more": "Mostrar todas as notas",
+    "fewer": "Mostrar menos notas",
+    "waiting": "Aguardando Render()…"
+  },
+  "status": {
+    "network": "Rede de teste Onyx",
+    "local": "Nó local",
+    "syncing": "Sincronizando a blockchain",
+    "connected": "Dados ao vivo",
+    "stale": "Últimos dados sincronizados",
+    "offline": "Blockchain indisponível",
+    "chain": "Estado da blockchain",
+    "sample": "Dados de exemplo",
+    "simulation": "Estado da simulação",
+    "height": "Bloco {height}",
+    "confirmed": "Nota #{entry} confirmada no bloco {height}",
+    "simulated": "Simulação concluída",
+    "receipt": "Hash da transação",
+    "refresh": "Atualizar dados da blockchain"
+  },
+  "errors": {
+    "emptyMessage": "Digite uma mensagem primeiro.",
+    "entryMissing": "Esta nota não está mais disponível. Escolha outra.",
+    "walletMissing": "Instale a extensão Adena para assinar uma transação ao vivo.",
+    "walletConnection": "Desbloqueie a Adena e aprove a solicitação de conexão.",
+    "wrongNetwork": "Selecione {chain} na Adena e reconecte.",
+    "walletChanged": "O endereço ativo mudou. Reconecte a Adena antes de enviar.",
+    "walletRejected": "A solicitação da carteira foi recusada.",
+    "transactionFailed": "Não foi possível confirmar a chamada ao RealmLens. Consulte o histórico da Adena antes de tentar de novo.",
+    "missingHash": "A Adena não retornou um hash. Consulte o histórico antes de reenviar.",
+    "confirmationPending": "A transação foi enviada. Você pode consultar a confirmação novamente.",
+    "stateUnavailable": "O estado da blockchain está indisponível. Atualize ou continue na simulação."
+  },
+  "samples": {
+    "gno": "Uma chamada Gno assinada indica um Realm e uma função.",
+    "state": "As variáveis do pacote persistem quando a transação é confirmada.",
+    "render": "Render lê essas variáveis e retorna Markdown."
+  }
+}

@@ -1,13 +1,12 @@
-import { ArrowUpRight, Braces, Database, Minus, Plus } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { useState } from 'react'
 import type { Translation } from '../i18n'
 import { MAX_ENTRIES } from '../lib/config'
 import type { Observation, Run, Snapshot } from '../lib/types'
 
-function diff(before: Snapshot, after: Snapshot, t: Translation) {
-  const globals = ['totalCalls', 'totalVotes', 'nextEntryID', 'lastCaller', 'lastAction'] as const
+function changedVariables(before: Snapshot, after: Snapshot, t: Translation) {
   const rows: { label: string; from: string; to: string }[] = []
-  for (const key of globals) {
+  for (const key of ['nextEntryID', 'lastAction', 'lastCaller'] as const) {
     if (before[key] !== after[key]) rows.push({ label: key, from: String(before[key]), to: String(after[key]) })
   }
   const previous = new Map(before.entries.map((entry) => [entry.id, entry]))
@@ -20,7 +19,7 @@ function diff(before: Snapshot, after: Snapshot, t: Translation) {
     }
   }
   for (const entry of before.entries) {
-    if (!current.has(entry.id)) rows.push({ label: 'entries[#' + entry.id + ']', from: t.state.removed, to: '' })
+    if (!current.has(entry.id)) rows.push({ label: 'entries[#' + entry.id + ']', from: '', to: t.state.removed })
   }
   return rows
 }
@@ -32,60 +31,99 @@ interface Props {
   number: Intl.NumberFormat
 }
 
+interface MetricProps {
+  label: string
+  before?: number
+  after: number
+  limit?: number
+  beforeLabel: string
+  afterLabel: string
+  format: (value: number) => string
+}
+
+function Metric({ label, before, after, limit, beforeLabel, afterLabel, format }: MetricProps) {
+  const scale = limit ?? Math.max(5, Math.ceil(Math.max(before ?? 0, after) / 5) * 5)
+  const comparison = before !== undefined
+  const delta = after - (before ?? after)
+  return (
+    <li className="metric">
+      <div className="metric-label">
+        <strong>{label}</strong>
+        {comparison && delta !== 0 && <span className="metric-delta"><bdi>{delta > 0 ? '+' : ''}{format(delta)}</bdi></span>}
+      </div>
+      <div className="metric-tracks">
+        {comparison && (
+          <div className="metric-row metric-before">
+            <span>{beforeLabel}</span>
+            <div className="metric-track" aria-hidden="true"><i style={{ inlineSize: (before / scale) * 100 + '%' }} /></div>
+            <bdi>{format(before)}</bdi>
+          </div>
+        )}
+        <div className="metric-row metric-after">
+          {comparison && <span>{afterLabel}</span>}
+          <div className="metric-track" aria-hidden="true"><i style={{ inlineSize: (after / scale) * 100 + '%' }} /></div>
+          <bdi>{format(after)}{limit ? ' / ' + format(limit) : ''}</bdi>
+        </div>
+      </div>
+    </li>
+  )
+}
+
 export function StateInspector({ t, observation, run, number }: Props) {
   const [tab, setTab] = useState<'changes' | 'json'>('changes')
   const state = observation?.state
-  const data = run?.after ? diff(run.before.state, run.after.state, t) : []
+  const before = run?.after ? run.before.state : undefined
+  const changes = before && state ? changedVariables(before, state, t) : []
   const tier = observation?.tier
-  const marker = tier === 'chain' ? t.status.chain : tier === 'simulation' ? t.status.simulation : t.status.sample
+  const marker = tier ? t.status[tier] : undefined
 
   return (
     <section className="panel state-panel" aria-labelledby="state-title">
       <div className="panel-head between">
-        <div className="panel-title">
-          <span className="panel-icon"><Database size={18} /></span>
+        <div>
           <h3 id="state-title">{t.state.title}</h3>
+          {marker && <p className="panel-context">
+            {marker}{tier === 'chain' && observation && ' / ' + t.status.height.replace('{height}', number.format(observation.height))}
+          </p>}
         </div>
-        {observation && <span className={'data-chip ' + tier}><i />{marker}</span>}
-      </div>
-      <div className="state-metrics">
-        <div><span>{t.state.calls}</span><strong>{state ? number.format(state.totalCalls) : '—'}</strong></div>
-        <div><span>{t.state.votes}</span><strong>{state ? number.format(state.totalVotes) : '—'}</strong></div>
-        <div><span>{t.state.entries}</span><strong>{state ? state.entries.length : '—'}<small> / {MAX_ENTRIES}</small></strong></div>
-      </div>
-      <div className="segment-row">
         <div className="segmented compact" aria-label={t.state.title}>
           <button type="button" aria-pressed={tab === 'changes'} onClick={() => setTab('changes')}>{t.state.changes}</button>
-          <button type="button" aria-pressed={tab === 'json'} onClick={() => setTab('json')}>{t.state.json}</button>
+          <button type="button" aria-pressed={tab === 'json'} onClick={() => setTab('json')}>JSON</button>
         </div>
-        {tier === 'chain' && observation && <small className="mono muted">{t.status.height.replace('{height}', number.format(observation.height))}</small>}
       </div>
+
       {tab === 'json' && state ? (
-        <pre className="raw-panel" tabIndex={0} aria-label={t.state.json}>{JSON.stringify(state, null, 2)}</pre>
-      ) : data.length && tab === 'changes' ? (
-        <div className="diff-scroll" tabIndex={0} role="region" aria-label={t.state.changes}>
-          <table className="diff-table">
-            <thead><tr><th>{t.state.variable}</th><th>{t.state.before}</th><th>{t.state.after}</th></tr></thead>
-            <tbody>{data.map(({ label, from, to }) => (
-              <tr key={label}>
-                <td><code>{label}</code></td>
-                <td title={from}><span className="diff-from"><Minus size={12} />{from || '—'}</span></td>
-                <td title={to}><span className="diff-to"><Plus size={12} />{to || '—'}</span></td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="panel-empty">
-          <Braces size={23} />
-          <p>{!state ? t.state.fetching : run?.failed ? t.state.runFailed : t.state.empty}</p>
-        </div>
-      )}
+        <pre className="raw-panel" dir="ltr" tabIndex={0} aria-label="JSON">{JSON.stringify(state, null, 2)}</pre>
+      ) : state ? (
+        <>
+          <ul className="metrics" aria-label={t.state.title}>
+            <Metric label={t.state.calls} before={before?.totalCalls} after={state.totalCalls}
+              beforeLabel={t.state.before} afterLabel={t.state.after} format={number.format} />
+            <Metric label={t.state.votes} before={before?.totalVotes} after={state.totalVotes}
+              beforeLabel={t.state.before} afterLabel={t.state.after} format={number.format} />
+            <Metric label={t.state.entries} before={before?.entries.length} after={state.entries.length} limit={MAX_ENTRIES}
+              beforeLabel={t.state.before} afterLabel={t.state.after} format={number.format} />
+          </ul>
+          {changes.length > 0 ? (
+            <details className="state-variables">
+              <summary>{t.state.variables}</summary>
+              <ul>{changes.map((row) => (
+                <li key={row.label}>
+                  <code dir="ltr">{row.label}</code>
+                  {row.from && <><bdi dir="auto">{row.from}</bdi><ArrowRight className="directional" size={14} aria-hidden="true" /></>}
+                  <bdi dir="auto">{row.to}</bdi>
+                </li>
+              ))}</ul>
+            </details>
+          ) : <p className="small-hint">{run?.failed ? t.state.runFailed : t.state.empty}</p>}
+        </>
+      ) : <p className="small-hint">{t.state.fetching}</p>}
+
       {run?.after && (
-        <div className="snapshot-caption">
-          <ArrowUpRight size={14} aria-hidden />
-          {run.receipt ? t.status.confirmed.replace('{height}', number.format(run.receipt.height)).replace('{entry}', String(run.receipt.entryId)) : t.status.simulated}
-        </div>
+        <p className="snapshot-caption" role="status">
+          <Check size={16} aria-hidden="true" />
+          {run.receipt ? t.status.confirmed.replace('{height}', number.format(run.receipt.height)).replace('{entry}', number.format(run.receipt.entryId)) : t.status.simulated}
+        </p>
       )}
     </section>
   )

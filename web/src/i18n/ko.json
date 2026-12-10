@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "blocks": "블록",
+    "lab": "트랜잭션 실험실",
+    "demo": "데모 보기",
+    "source": "소스 코드",
+    "language": "언어",
+    "skip": "트랜잭션 실험실로 이동"
+  },
+  "hero": {
+    "title": "Gno 호출은 무엇을 바꿀까요?",
+    "description": "메모나 투표를 담은 트랜잭션이 Realm 상태와 페이지를 갱신하는 과정을 따라가 보세요.",
+    "try": "호출 체험하기",
+    "native": "Onyx에서 열기"
+  },
+  "blocks": {
+    "title": "연결된 블록",
+    "earlier": "이전 블록",
+    "latest": "최신 블록",
+    "demo": "데모 블록",
+    "transactions": "트랜잭션 수",
+    "time": "블록 시간",
+    "hash": "블록 해시",
+    "parent": "부모 블록 해시",
+    "inspect": "Realm 상태 읽기",
+    "loading": "체인을 읽는 중…",
+    "unavailable": "지금은 블록 헤더를 읽을 수 없습니다.",
+    "hint": "블록을 선택해 부모 해시가 이전 블록을 어떻게 가리키는지 확인하세요.",
+    "sampleHint": "로컬 Gno 노드에서 기록한 블록입니다. 부모 해시를 보면 이전 블록과 어떻게 연결되는지 알 수 있습니다."
+  },
+  "lab": {
+    "title": "트랜잭션 실험실",
+    "intro": "호출을 실행하고 어떤 값이 바뀌는지 확인하세요.",
+    "mode": "실행 모드",
+    "sandbox": "샌드박스",
+    "live": "라이브",
+    "connect": "Adena 연결",
+    "connecting": "연결 중…",
+    "switchNetwork": "{chain}(으)로 전환",
+    "faucet": "테스트 토큰 받기",
+    "install": "Adena 설치"
+  },
+  "actions": {
+    "title": "호출하기",
+    "record": "메모 쓰기",
+    "vote": "투표",
+    "category": "분류",
+    "message": "메시지",
+    "example": "예시 넣기",
+    "placeholder": "이 트랜잭션으로 무엇이 바뀌었나요?",
+    "demoNote": "Render는 트랜잭션이 갱신한 전역 변수를 읽습니다.",
+    "entry": "투표할 메모",
+    "emptyEntries": "먼저 메모를 써야 투표할 수 있습니다.",
+    "run": "시뮬레이션 실행",
+    "send": "서명 요청",
+    "processing": "트랜잭션 처리 중",
+    "reset": "샌드박스 초기화",
+    "retry": "전송한 트랜잭션 확인",
+    "sandboxHint": "샌드박스 변경 사항은 이 탭에만 저장됩니다.",
+    "liveHint": "라이브 작업은 공개되며 수수료는 Onyx 테스트 토큰으로 지불합니다."
+  },
+  "tags": {
+    "general": "일반",
+    "gno": "Gno",
+    "state": "상태",
+    "render": "렌더링"
+  },
+  "pipeline": {
+    "title": "호출에서 페이지까지",
+    "replay": "단계 다시 재생",
+    "source": "소스 코드 보기",
+    "running": "진행 중",
+    "stopped": "중지됨",
+    "done": "네 단계 완료",
+    "ready": "단계를 선택해 어떤 작업인지 확인하세요."
+  },
+  "stages": {
+    "sign": {
+      "label": "서명",
+      "description": "호출 구성",
+      "note": "호출에 Realm, 함수, 인수를 지정합니다. 라이브 모드에서는 Adena가 호출에 서명합니다."
+    },
+    "execute": {
+      "label": "실행",
+      "description": "함수 실행",
+      "note": "GnoVM이 입력을 검증하고 호출자와 블록의 정보를 사용해 함수를 실행합니다."
+    },
+    "persist": {
+      "label": "저장",
+      "description": "전역 상태 저장",
+      "note": "호출이 성공하면 패키지 변수의 새 값이 체인에 저장됩니다."
+    },
+    "render": {
+      "label": "렌더링",
+      "description": "새 상태 읽기",
+      "note": "Render()는 저장된 변수를 읽고 Markdown을 반환합니다. Gnoweb은 이를 바로 제공할 수 있습니다."
+    }
+  },
+  "state": {
+    "title": "상태 변화",
+    "changes": "비교",
+    "calls": "전체 호출",
+    "votes": "전체 투표",
+    "entries": "최근 메모",
+    "before": "이전",
+    "after": "이후",
+    "added": "추가됨",
+    "removed": "삭제됨",
+    "variables": "바뀐 변수",
+    "empty": "호출을 실행해 두 스냅샷을 비교하세요.",
+    "runFailed": "이번 실행에서는 새 스냅샷이 생성되지 않았습니다.",
+    "fetching": "체인 스냅샷을 기다리는 중…"
+  },
+  "render": {
+    "title": "Realm 메모장",
+    "native": "기본 페이지 열기",
+    "notes": "메모",
+    "more": "모든 메모 보기",
+    "fewer": "메모 목록 접기",
+    "waiting": "Render()를 기다리는 중…"
+  },
+  "status": {
+    "network": "Onyx 테스트넷",
+    "local": "로컬 노드",
+    "syncing": "체인 동기화 중",
+    "connected": "실시간 체인 데이터",
+    "stale": "마지막으로 동기화한 데이터",
+    "offline": "체인에 연결할 수 없음",
+    "chain": "체인 스냅샷",
+    "sample": "예시 데이터",
+    "simulation": "샌드박스 상태",
+    "height": "블록 {height}",
+    "confirmed": "메모 #{entry}이(가) 블록 {height}에서 확인됨",
+    "simulated": "시뮬레이션 완료",
+    "receipt": "트랜잭션 해시",
+    "refresh": "체인 스냅샷 새로고침"
+  },
+  "errors": {
+    "emptyMessage": "먼저 메시지를 입력하세요.",
+    "entryMissing": "이 메모는 더 이상 사용할 수 없습니다. 다른 메모를 선택하세요.",
+    "walletMissing": "라이브 트랜잭션에 서명하려면 Adena 확장 프로그램을 설치하세요.",
+    "walletConnection": "Adena를 잠금 해제하고 연결 요청을 승인하세요.",
+    "wrongNetwork": "Adena에서 {chain}을 선택하고 다시 연결하세요.",
+    "walletChanged": "현재 주소가 변경되었습니다. 보내기 전에 Adena를 다시 연결하세요.",
+    "walletRejected": "지갑 요청이 거절되었습니다.",
+    "transactionFailed": "RealmLens 호출의 성공 여부를 확인하지 못했습니다. 다시 시도하기 전에 Adena 기록을 확인하세요.",
+    "missingHash": "Adena가 트랜잭션 해시를 반환하지 않았습니다. 다시 전송하기 전에 기록을 확인하세요.",
+    "confirmationPending": "트랜잭션을 전송했습니다. 확인 상태를 다시 조회할 수 있습니다.",
+    "stateUnavailable": "체인 스냅샷을 읽을 수 없습니다. 새로고침하거나 샌드박스에서 계속하세요."
+  },
+  "samples": {
+    "gno": "서명한 Gno 호출은 Realm과 함수를 지정합니다.",
+    "state": "트랜잭션이 확정되면 패키지 변수가 저장됩니다.",
+    "render": "Render는 이 변수들을 읽고 Markdown을 반환합니다."
+  }
+}

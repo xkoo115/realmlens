@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowUpRight, Blocks, Braces, CircleDollarSign, Github, RefreshCw, RotateCcw } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowUpRight, RefreshCw, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActionPanel } from './components/ActionPanel'
+import { BlockExplorer } from './components/BlockExplorer'
 import { Header, LabControls } from './components/Header'
 import { PipelineVisualizer } from './components/PipelineVisualizer'
 import { RenderPreview } from './components/RenderPreview'
@@ -9,14 +10,8 @@ import { useLanguage } from './i18n'
 import { callRealm, connectAdena, switchAdenaNetwork, type AdenaAccount } from './lib/adena'
 import { ADENA_URL, asset, CHAIN_ID, FAUCET_URL, MAX_MESSAGE, REALM_URL, SOURCE_URL } from './lib/config'
 import { confirmTransaction, fetchObservation, pause } from './lib/gnoClient'
-import { cleanText, sample, simulate } from './lib/sandbox'
+import { cleanText, makeSample, simulate } from './lib/sandbox'
 import { LabError, type Action, type IssueCode, type Mode, type Observation, type Run } from './lib/types'
-
-const concepts = [
-  { key: 'platform', icon: Blocks },
-  { key: 'language', icon: Braces },
-  { key: 'token', icon: CircleDollarSign },
-] as const
 
 type ChainHealth = 'syncing' | 'connected' | 'stale' | 'offline'
 
@@ -30,7 +25,7 @@ function newer(current: Observation | null, next: Observation) {
 }
 
 export default function App() {
-  const { language, t, select } = useLanguage()
+  const { language, locale, t, select } = useLanguage()
   const [mode, setMode] = useState<Mode>('sandbox')
   const [chain, setChain] = useState<Observation | null>(null)
   const [health, setHealth] = useState<ChainHealth>('syncing')
@@ -44,7 +39,8 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [chosenStage, setChosenStage] = useState<number>()
   const actionLock = useRef(false)
-  const number = new Intl.NumberFormat(language)
+  const number = useMemo(() => new Intl.NumberFormat(locale), [locale])
+  const sample = useMemo(() => makeSample(t.samples), [t.samples])
   const networkLabel = CHAIN_ID === 'onyx-1' ? t.status.network : t.status.local
 
   useEffect(() => {
@@ -118,7 +114,8 @@ export default function App() {
     setRun({ ...initial, stage: 2, hash, receipt })
     let after: Observation
     try {
-      after = await fetchObservation(undefined, receipt.height)
+      after = await fetchObservation()
+      if (after.height < receipt.height) throw new LabError('confirmationPending')
     } catch {
       throw new LabError('confirmationPending')
     }
@@ -205,36 +202,22 @@ export default function App() {
 
   return (
     <>
-      <Header t={t} language={language} onLanguage={select} networkLabel={networkLabel} />
+      <Header t={t} language={language} onLanguage={select} />
 
       <main id="main" className="container">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-art" aria-hidden="true"><img src={asset('prism.jpg')} alt="" fetchPriority="high" /></div>
-          <div className="hero-content">
-            <p className="eyebrow"><span className="eyebrow-dot" />{t.hero.eyebrow}</p>
-            <h1 id="hero-title">{t.hero.line1}<span>{t.hero.line2}</span></h1>
-            <p className="hero-description">{t.hero.description}</p>
+        <div className="hero">
+          <section className="hero-copy" aria-labelledby="hero-title">
+            <h1 id="hero-title">{t.hero.title}</h1>
+            <p>{t.hero.description}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#lab">{t.hero.try}<ArrowDown size={17} /></a>
-              <a className="button button-outline" href={REALM_URL} target="_blank" rel="noreferrer">{t.hero.native}<ArrowUpRight size={16} /></a>
+              <a className="button button-primary" href="#lab">{t.hero.try}<ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="text-link" href={REALM_URL} target="_blank" rel="noreferrer">{t.hero.native}<ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
-          </div>
-        </section>
-
-        <section className="concept-strip" aria-label="Gno.land">
-          {concepts.map(({ key, icon: Icon }) => (
-            <div className="concept" key={key}>
-              <span className="concept-icon"><Icon size={21} /></span>
-              <div>
-                <span className="concept-label">{t.concepts[key]}</span>
-                <p><strong>{t.concepts[key + 'Value' as 'platformValue' | 'languageValue' | 'tokenValue']}</strong>
-                  <span aria-hidden="true" className="concept-divider">·</span>
-                  <span>{t.concepts[key + 'Description' as 'platformDescription' | 'languageDescription' | 'tokenDescription']}</span>
-                </p>
-              </div>
-            </div>
-          ))}
-        </section>
+          </section>
+          <BlockExplorer t={t} snapshot={chain} receiptHeight={run?.receipt?.height} refreshIndex={refreshIndex}
+            onRefresh={() => setRefreshIndex((value) => value + 1)}
+            number={number} locale={locale} networkLabel={networkLabel} unavailable={health === 'offline'} />
+        </div>
 
         <section className="lab" id="lab" aria-labelledby="lab-title">
           <div className="lab-heading">
@@ -276,28 +259,17 @@ export default function App() {
           </div>
           <div className="result-grid">
             <StateInspector t={t} observation={view} run={run} number={number} />
-            <RenderPreview t={t} observation={renderView} run={run?.stage === 2 && !run.complete ? null : run} />
+            <RenderPreview t={t} observation={renderView} run={run?.stage === 2 && !run.complete ? null : run} number={number} />
           </div>
-          {run?.hash && <div className="receipt-line"><span>{t.status.receipt}</span><code>{run.hash}</code></div>}
+          {run?.hash && <div className="receipt-line"><span>{t.status.receipt}</span><code dir="ltr">{run.hash}</code></div>}
         </section>
 
-        <section className="guide panel" id="how-it-works" aria-labelledby="guide-title">
-          <img src={asset('pipeline.jpg')} width="1440" height="810" loading="lazy" alt={t.guide.image} />
-          <div>
-            <h2 id="guide-title">{t.guide.title}</h2>
-            <p>{t.guide.description}</p>
-            <div className="guide-links">
-              <a className="text-link" href={SOURCE_URL + '#readme'} target="_blank" rel="noreferrer">{t.guide.docs}<ArrowUpRight size={15} /></a>
-              <a className="text-link" href={REALM_URL} target="_blank" rel="noreferrer">{t.guide.native}<ArrowUpRight size={15} /></a>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="container footer">
-        <a href="#top" className="wordmark"><img src={asset('favicon.png')} alt="" width="26" height="26" /><span>Realm<span>Lens</span></span></a>
-        <p>{t.footer.text}</p>
-        <a className="text-link" href={SOURCE_URL} target="_blank" rel="noreferrer"><Github size={17} />{t.footer.source}<ArrowUpRight size={14} /></a>
+        <a href="#top" className="wordmark"><img src={asset('favicon.png')} alt="" width="26" height="26" /><span>RealmLens</span></a>
+        <a className="text-link" href={asset('demo/')}>{t.nav.demo}</a>
+        <a className="text-link" href={SOURCE_URL} target="_blank" rel="noreferrer">{t.nav.source}<ArrowUpRight size={14} aria-hidden="true" /></a>
       </footer>
     </>
   )

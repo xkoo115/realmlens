@@ -19,6 +19,5 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: { proxy, fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] } },
     preview: { proxy },
-    build: { rollupOptions: { output: { manualChunks: { markdown: ['react-markdown', 'remark-gfm'] } } } },
   }
 })

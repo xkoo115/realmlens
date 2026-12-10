@@ -47,33 +47,16 @@ export function renderSandbox(state: Snapshot) {
 }
 
 const sandboxCaller = 'sandbox'
-const examples = [
-  { tag: 'gno', message: 'A Gno transaction calls a public crossing function.' },
-  { tag: 'state', message: 'Package-level globals are saved after a successful call.' },
-  { tag: 'render', message: 'Render reads the same state and serves a Markdown page.' },
-]
-const initialEntries: Entry[] = examples.map(({ tag, message }, index) => ({
-  id: index + 1,
-  author: sandboxCaller,
-  tag,
-  message,
-  blockHeight: 101 + index,
-  upvotes: 0,
-}))
-const initialState: Snapshot = {
-  entries: initialEntries,
-  totalCalls: 3,
-  totalVotes: 0,
-  lastCaller: sandboxCaller,
-  lastAction: 'RecordEntry(#3)',
-  nextEntryID: 4,
-}
-
-export const sample: Observation = {
-  state: initialState,
-  markdown: renderSandbox(initialState),
-  height: 103,
-  tier: 'sample',
+export function makeSample(messages: { gno: string; state: string; render: string }): Observation {
+  const tags = ['gno', 'state', 'render'] as const
+  const entries: Entry[] = tags.map((tag, index) => ({
+    tag, message: messages[tag], id: index + 1, author: sandboxCaller, blockHeight: 101 + index, upvotes: 0,
+  }))
+  const state: Snapshot = {
+    entries, totalCalls: entries.length, totalVotes: 0, lastCaller: sandboxCaller,
+    lastAction: 'RecordEntry(#3)', nextEntryID: 4,
+  }
+  return { state, markdown: renderSandbox(state), height: 103, tier: 'sample' }
 }
 
 export function simulate(before: Observation, action: Action): Observation {
