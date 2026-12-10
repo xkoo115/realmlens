@@ -2,9 +2,11 @@
 
 # RealmLens
 
-[Open the lab](https://xkoo115.github.io/realmlens/) · [Native Onyx Realm](https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens) · [Live formatting package](https://onyx.testnets.gno.land/p/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/lensfmt) · [简体中文](README.zh-CN.md)
+[Open the lab](https://xkoo115.github.io/realmlens/) · [Watch the 2:20 demo](https://xkoo115.github.io/realmlens/demo/) · [Native Onyx Realm](https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens) · [Live formatting package](https://onyx.testnets.gno.land/p/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/lensfmt) · [简体中文](README.zh-CN.md)
 
 RealmLens is an interactive Gno.land testnet lab for learning how a transaction becomes persistent state and a native web page. Write a public note or upvote one to follow four stages, inspect the changed variables, and compare the realm's Markdown before and after.
+
+The English demo shows the Sandbox, a real Onyx call signed with `gnokey`, and the same committed note in both the lab and the native page.
 
 ## Try it
 
@@ -64,4 +66,4 @@ For a static host, set `VITE_RPC_URL` to `https://rpc.onyx.testnets.gno.land` an
 
 RealmLens is an independent [Gnome Tavern Hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail) project. Code is [MIT licensed](LICENSE). The three project images were supplied for the entry.
 
-The lab uses React, Vite, Tailwind CSS, Motion, Lucide, react-markdown, and remark-gfm. Inter and IBM Plex Mono are distributed under their respective SIL Open Font Licenses. [Font licenses](docs/licenses/)
+The lab uses React, Vite, Tailwind CSS, Motion, Lucide, react-markdown, and remark-gfm. Inter and IBM Plex Mono are distributed under their respective SIL Open Font Licenses. [Font licenses](web/public/licenses/)

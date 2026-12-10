@@ -62,7 +62,9 @@ async function getAccount(wallet: Wallet): Promise<AdenaAccount> {
 export async function connectAdena() {
   const wallet = getWallet()
   const result = await wallet.AddEstablish('RealmLens')
-  if (result.status !== 'success' && result.code !== 4001) throw new LabError('walletConnection')
+  if (result.status !== 'success' && result.type !== 'ALREADY_CONNECTED' && result.code !== 4001) {
+    throw new LabError('walletConnection')
+  }
   return getAccount(wallet)
 }
 
@@ -70,7 +72,7 @@ export async function switchAdenaNetwork() {
   const wallet = getWallet()
   let attempt = await wallet.SwitchNetwork(CHAIN_ID)
   if (attempt.status === 'success') return getAccount(wallet)
-  if (attempt.type !== 'UNADDED_NETWORK' && attempt.code !== 4003) throw new LabError('wrongNetwork')
+  if (attempt.type !== 'UNADDED_NETWORK' && attempt.code !== 4001) throw new LabError('wrongNetwork')
   const added = await wallet.AddNetwork({ chainId: CHAIN_ID, chainName: 'Onyx Testnet', rpcUrl: WALLET_RPC, indexerUrl: INDEXER_URL })
   if (added.status !== 'success') throw new LabError('wrongNetwork')
   attempt = await wallet.SwitchNetwork(CHAIN_ID)

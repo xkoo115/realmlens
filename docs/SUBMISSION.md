@@ -21,9 +21,13 @@ Onyx hosts both a stateful `realmlens` Realm and a reusable `lensfmt` formatting
 - Interactive app · https://xkoo115.github.io/realmlens/
 - Native Onyx Realm · https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens
 - Public source · https://github.com/xkoo115/realmlens
+- English demo (2:20, captions available) · https://xkoo115.github.io/realmlens/demo/
+- Direct MP4 · https://xkoo115.github.io/realmlens/demo/realmlens-demo.mp4
 - Project logo · [assets/logo.png](../assets/logo.png)
 - Project banner · [assets/banner.png](../assets/banner.png)
 - Execution illustration · [assets/pipeline.png](../assets/pipeline.png)
+
+The demo's live Onyx call recorded entry #4 at block 1760909. Its receipt hash is `o/hN32oYObS64K31+YDGOne02yggbpxt4VG4/2ff7NQ=`.
 
 ## Event details
 

@@ -2,7 +2,7 @@
 
 # RealmLens
 
-[体验实验室](https://xkoo115.github.io/realmlens/) · [Onyx 原生页面](https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens) · [English](README.md)
+[体验实验室](https://xkoo115.github.io/realmlens/) · [观看 2:20 英文演示](https://xkoo115.github.io/realmlens/demo/) · [Onyx 原生页面](https://onyx.testnets.gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens) · [English](README.md)
 
 RealmLens 是一个面向 Gno.land 初学者的交互实验室。写一条留言或给它点赞，即可观察 Gno 调用如何经过签名、执行、持久化、渲染，并查看全局状态和原生页面的变化。
 
