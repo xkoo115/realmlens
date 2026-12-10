@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.531
+This is RealmLens, an interactive lab for Gno
+dot land.
+
+00:00:04.531 --> 00:00:08.832
+When a contract call completes, what changed,
+and where can you see it?
+
+00:00:08.832 --> 00:00:14.828
+RealmLens follows that call all the way from a
+signature to a native page on the Onyx test
+network.
+
+00:00:16.100 --> 00:00:20.255
+The interface supports English, Simplified
+Chinese, and Japanese.
+
+00:00:20.255 --> 00:00:22.428
+Start in Sandbox without a wallet.
+
+00:00:22.428 --> 00:00:25.177
+Write a sample note and run the simulation.
+
+00:00:25.177 --> 00:00:30.866
+The pipeline builds the call, executes it,
+persists the new values, and renders the page.
+
+00:00:33.000 --> 00:00:36.022
+Select a stage to read the corresponding Gno
+source.
+
+00:00:36.022 --> 00:00:38.869
+Global variables hold the notes and the
+counters.
+
+00:00:38.869 --> 00:00:42.531
+After the simulation, the diff identifies which
+fields changed.
+
+00:00:42.531 --> 00:00:46.308
+The preview uses the same state to show what
+Render would return.
+
+00:00:59.900 --> 00:01:03.879
+Here is a live write on Onyx, signed with the
+official Gno key tool.
+
+00:01:03.879 --> 00:01:06.981
+The command calls Record Entry on our deployed
+realm.
+
+00:01:06.981 --> 00:01:12.482
+The chain returns a transaction hash, the block
+height, and an event identifying the new note.
+
+00:01:12.482 --> 00:01:15.349
+The lab also supports browser signing with
+Adena.
+
+00:01:19.900 --> 00:01:22.638
+Back in the web lab, refresh the Onyx snapshot.
+
+00:01:22.638 --> 00:01:28.871
+The call count is higher, the new entry appears
+in the Markdown, and the JSON displays the
+committed state.
+
+00:01:28.871 --> 00:01:31.259
+All three views read from the same realm.
+
+00:01:37.900 --> 00:01:39.389
+Open the native Onyx realm.
+
+00:01:39.389 --> 00:01:42.146
+Gnoweb calls Render and serves the committed
+note.
+
+00:01:42.146 --> 00:01:45.068
+You can check these values straight from the
+testnet.
+
+00:01:55.900 --> 00:02:00.931
+The public repository includes a stateful realm
+and a reusable formatting package.
+
+00:02:00.931 --> 00:02:06.086
+Nine tests cover note creation, voting, text
+escaping, and the rolling entry window.
+
+00:02:06.086 --> 00:02:08.295
+Open RealmLens and start in Sandbox.
+
+00:02:08.295 --> 00:02:11.915
+Use Live mode when you're ready to make a real
+transaction.
+
