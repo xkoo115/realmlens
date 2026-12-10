@@ -1,98 +1,88 @@
 WEBVTT
 
-00:00:01.200 --> 00:00:04.531
-This is RealmLens, an interactive lab for Gno
-dot land.
+00:00:00.800 --> 00:00:04.963
+RealmLens follows a Gno call from a block to the
+state and page it changes.
 
-00:00:04.531 --> 00:00:08.832
-When a contract call completes, what changed,
-and where can you see it?
+00:00:07.250 --> 00:00:09.991
+These blocks were recorded on a local Gno node.
 
-00:00:08.832 --> 00:00:14.828
-RealmLens follows that call all the way from a
-signature to a native page on the Onyx test
-network.
+00:00:09.991 --> 00:00:12.324
+Each contains the previous block's hash.
 
-00:00:16.100 --> 00:00:20.255
-The interface supports English, Simplified
-Chinese, and Japanese.
+00:00:12.324 --> 00:00:16.757
+The third block has a transaction, and its saved
+state shows one extra vote.
 
-00:00:20.255 --> 00:00:22.428
-Start in Sandbox without a wallet.
+00:00:17.550 --> 00:00:21.101
+Choose from eleven languages, including both
+Chinese scripts.
 
-00:00:22.428 --> 00:00:25.177
-Write a sample note and run the simulation.
+00:00:21.101 --> 00:00:24.886
+Arabic mirrors the layout and the direction of
+the block diagram.
 
-00:00:25.177 --> 00:00:30.866
-The pipeline builds the call, executes it,
-persists the new values, and renders the page.
+00:00:28.000 --> 00:00:31.790
+In Sandbox, run an example note without
+connecting a wallet.
 
-00:00:33.000 --> 00:00:36.022
-Select a stage to read the corresponding Gno
-source.
+00:00:31.790 --> 00:00:36.401
+Follow the call through signing, execution,
+state storage, and rendering.
 
-00:00:36.022 --> 00:00:38.869
-Global variables hold the notes and the
-counters.
+00:00:36.401 --> 00:00:40.570
+Replay the steps or select any step to see the
+Gno source it uses.
 
-00:00:38.869 --> 00:00:42.531
-After the simulation, the diff identifies which
-fields changed.
+00:00:45.250 --> 00:00:47.925
+The paired bars compare the old and new values.
 
-00:00:42.531 --> 00:00:46.308
-The preview uses the same state to show what
-Render would return.
+00:00:47.925 --> 00:00:50.884
+Here the call count and number of notes rise by
+one.
 
-00:00:59.900 --> 00:01:03.879
-Here is a live write on Onyx, signed with the
-official Gno key tool.
+00:00:50.884 --> 00:00:54.868
+Expand the changed variables or compare the
+notebook before and after.
 
-00:01:03.879 --> 00:01:06.981
-The command calls Record Entry on our deployed
-realm.
+00:00:54.868 --> 00:00:57.998
+The Markdown view shows what the contract would
+return.
 
-00:01:06.981 --> 00:01:12.482
-The chain returns a transaction hash, the block
-height, and an event identifying the new note.
+00:01:08.100 --> 00:01:10.894
+RealmLens also runs on the public Onyx testnet.
 
-00:01:12.482 --> 00:01:15.349
-The lab also supports browser signing with
-Adena.
-
-00:01:19.900 --> 00:01:22.638
-Back in the web lab, refresh the Onyx snapshot.
-
-00:01:22.638 --> 00:01:28.871
-The call count is higher, the new entry appears
-in the Markdown, and the JSON displays the
-committed state.
-
-00:01:28.871 --> 00:01:31.259
-All three views read from the same realm.
-
-00:01:37.900 --> 00:01:39.389
-Open the native Onyx realm.
-
-00:01:39.389 --> 00:01:42.146
-Gnoweb calls Render and serves the committed
-note.
-
-00:01:42.146 --> 00:01:45.068
-You can check these values straight from the
-testnet.
-
-00:01:55.900 --> 00:02:00.931
-The public repository includes a stateful realm
-and a reusable formatting package.
-
-00:02:00.931 --> 00:02:06.086
-Nine tests cover note creation, voting, text
-escaping, and the rolling entry window.
-
-00:02:06.086 --> 00:02:08.295
-Open RealmLens and start in Sandbox.
-
-00:02:08.295 --> 00:02:11.915
-Use Live mode when you're ready to make a real
+00:01:10.894 --> 00:01:13.867
+The official Gno key tool signed this
 transaction.
+
+00:01:13.867 --> 00:01:16.959
+Onyx returned a transaction hash and a block
+height.
+
+00:01:16.959 --> 00:01:20.170
+The RealmLens event identifies the note as entry
+four.
+
+00:01:25.100 --> 00:01:27.911
+The same note appears in the native Realm on
+Onyx.
+
+00:01:27.911 --> 00:01:31.847
+Gnoweb serves the Markdown returned by Render
+directly from the chain.
+
+00:01:31.847 --> 00:01:34.377
+You can verify the result on the native page.
+
+00:01:40.100 --> 00:01:45.547
+The public repository contains the Gno Realm, a
+formatting package, and the React lab.
+
+00:01:45.547 --> 00:01:50.613
+Nine unit tests cover note creation, voting,
+escaped text, and the entry window.
+
+00:01:50.613 --> 00:01:53.464
+Open the lab in your language and try a call.
 
