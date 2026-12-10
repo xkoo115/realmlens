@@ -1,0 +1,37 @@
+{
+  "nav": { "lab": "ラボ", "guide": "仕組み", "source": "ソース", "language": "言語", "skip": "ラボへ移動" },
+  "hero": { "eyebrow": "ONYX テストネットの体験ラボ", "line1": "チェーンの状態が", "line2": "形になる瞬間。", "description": "Gno のトランザクションを、ウォレットの署名から状態の永続化、チェーンによるページ生成まで追跡できます。", "try": "ラボを始める", "native": "Onyx で開く" },
+  "concepts": {
+    "platform": "プラットフォーム", "platformValue": "Gno.land", "platformDescription": "Onyx テストネット",
+    "language": "言語", "languageValue": "Gno", "languageDescription": "Go に似たコントラクト言語",
+    "token": "テストトークン", "tokenValue": "GNOT", "tokenDescription": "フォーセットで無料取得"
+  },
+  "lab": { "title": "トランザクションラボ", "intro": "メモを投稿するか、投票して状態の変化を追ってみましょう。", "mode": "実行モード", "sandbox": "サンドボックス", "live": "ライブ", "connect": "Adena を接続", "connecting": "接続中…", "switchNetwork": "{chain} に切り替え", "faucet": "テストトークンを取得", "install": "Adena をインストール" },
+  "actions": {
+    "title": "操作パネル", "record": "メモを投稿", "vote": "投票", "category": "カテゴリー", "message": "メッセージ", "example": "例を入力", "placeholder": "オンチェーン状態について何を発見しましたか？",
+    "demoNote": "Render はトランザクションが更新したグローバル変数を読み取ります。",
+    "entry": "投票するメモ", "emptyEntries": "投票する前にメモを投稿してください。",
+    "run": "シミュレーションを実行", "send": "署名をリクエスト", "processing": "トランザクション処理中", "reset": "サンドボックスをリセット", "retry": "送信済みの取引を確認",
+    "sandboxHint": "変更はこのサンドボックスのセッション内に保存されます。", "liveHint": "ライブ操作は公開され、Onyx テストネットのガス代がかかります。"
+  },
+  "tags": { "general": "一般", "gno": "Gno", "state": "状態", "render": "レンダリング" },
+  "pipeline": { "title": "実行パイプライン", "intro": "ステップを選ぶと、該当するコードと説明が表示されます。", "ready": "実行待ち", "running": "実行中", "done": "4 / 4 完了", "stopped": "停止", "payload": "MsgCall の内容", "walletPreview": "Adena はこの呼び出し内容に対する署名を要求します。", "sandboxPreview": "サンドボックスは同じ形式の呼び出しをローカルで組み立てます。", "liveRead": "確定した取引のイベントは、取引ハッシュを対象のメモに紐付けます。" },
+  "stages": {
+    "sign": { "label": "署名", "description": "呼び出しを構築", "note": "呼び出しは Realm と境界を越える関数、その引数を指定します。ライブモードでは Adena が署名します。" },
+    "execute": { "label": "実行", "description": "GnoVM が処理", "note": "VM は関数を実行し、引数を検証し、呼び出し元とブロックの情報を読み取ります。" },
+    "persist": { "label": "永続化", "description": "グローバル変数を保存", "note": "呼び出しが成功すると、更新されたパッケージのグローバル変数が保存されます。JSON はそれらを直接読み取ります。" },
+    "render": { "label": "描画", "description": "Markdown を取得", "note": "Render() は保存されたグローバル変数から Markdown を返します。Gnoweb は Realm から直接ページを配信できます。" }
+  },
+  "state": { "title": "状態インスペクター", "changes": "変更", "json": "JSON", "calls": "呼び出し数", "votes": "投票数", "entries": "メモ", "variable": "変数", "before": "変更前", "after": "変更後", "empty": "操作を実行すると、値が変わった変数を確認できます。", "fetching": "チェーンの状態を取得中…", "added": "追加", "removed": "削除", "showing": "ブロック {height} の状態", "runFailed": "この実行で新しい状態を取得できませんでした。" },
+  "render": { "title": "描画プレビュー", "native": "ネイティブ Realm", "rendered": "ページ", "markdown": "Markdown", "before": "変更前", "after": "変更後", "waiting": "Render() の取得待ち…" },
+  "status": {
+    "network": "Onyx テストネット", "local": "ローカルノード", "syncing": "チェーンと同期中", "connected": "ライブデータ", "stale": "前回の同期データ", "offline": "チェーンに接続できません",
+    "chain": "チェーンの状態", "sample": "サンプルデータ", "simulation": "サンドボックスの結果", "height": "ブロック {height}",
+    "confirmed": "ブロック {height} で確定 · メモ #{entry}", "simulated": "シミュレーション完了", "receipt": "取引ハッシュ", "refresh": "チェーンの状態を更新"
+  },
+  "errors": {
+    "emptyMessage": "メッセージを入力してください。", "entryMissing": "このメモは保持期間を過ぎました。別のメモを選択してください。", "walletMissing": "ライブ取引に署名するには Adena 拡張機能をインストールしてください。", "walletConnection": "Adena のロックを解除し、接続リクエストを承認してください。", "wrongNetwork": "Adena で {chain} を選び、再接続してください。", "walletChanged": "有効なアドレスが変わりました。Adena を再接続してください。", "walletRejected": "ウォレットリクエストは拒否されました。", "transactionFailed": "RealmLens の呼び出しが成功したことを確認できませんでした。再試行の前に Adena の履歴を確認してください。", "missingHash": "Adena が取引ハッシュを返しませんでした。再送の前に取引履歴を確認してください。", "confirmationPending": "取引は送信済みです。再送せずに確定状況を確認できます。", "stateUnavailable": "チェーンの状態を取得できません。再読込するか、サンドボックスを利用してください。"
+  },
+  "guide": { "title": "一つの Realm、二つの読み方", "description": "ラボはグローバル変数を JSON として読み取り、Realm から返された Markdown を表示します。Onyx のネイティブページにも同じ Markdown が使われます。", "image": "署名、実行、永続化、描画の四段階のイラスト", "docs": "プロジェクトの文書", "native": "ネイティブ Realm を開く" },
+  "footer": { "text": "Gno.land テストネット上の独立プロジェクト。", "source": "ソースを見る" }
+}

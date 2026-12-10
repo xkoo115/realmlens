@@ -1,0 +1,5 @@
+export const ONYX_RPC = 'https://rpc.onyx.testnets.gno.land'
+export const ONYX_CHAIN_ID = 'onyx-1'
+export const ONYX_GNOWEB = 'https://onyx.testnets.gno.land'
+export const ONYX_INDEXER = 'https://indexer.onyx.testnets.gno.land/graphql/query'
+export const ONYX_REALM_PATH = 'gno.land/r/g1vwa03qsae725dmzfyupr9rs5jggpswx6svdhkw/realmlens'
